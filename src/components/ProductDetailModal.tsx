@@ -1,7 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, Minus, Plus, ShoppingBag, X } from 'lucide-react';
 import type { IllustrationKey, Product, ShippingResult } from '../types/catalog';
-import { calculateShippingByCep, maskCep } from '../utils/catalogLogic';
+import {
+  calculateShippingByCep,
+  maskCep,
+  resolveProductImage,
+} from '../utils/catalogLogic';
 import { ProductCard } from './ProductCard';
 import { ProductIllustration } from './ProductIllustration';
 import { StoreInfoBox } from './StoreInfoBox';
@@ -98,6 +102,7 @@ export function ProductDetailModal({
   if (!product) return null;
 
   const selectedColor = product.colors[selectedColorIndex] ?? product.colors[0];
+  const displayImageUrl = resolveProductImage(product, selectedColor?.name);
 
   const handleAdd = () => {
     const resolvedSize = selectedSize ?? (product.sizes.length === 1 ? product.sizes[0] : null);
@@ -120,7 +125,7 @@ export function ProductDetailModal({
       size: resolvedSize,
       priceText: product.stickyPriceLabel,
       illustration: product.illustration,
-      imageUrl: product.imageUrl,
+      imageUrl: displayImageUrl,
     });
     setAddedFeedback(true);
     window.setTimeout(() => setAddedFeedback(false), 1800);
@@ -179,10 +184,10 @@ export function ProductDetailModal({
           <div className="flex items-center justify-center bg-white py-2 px-4">
             <ProductIllustration
               illustration={product.illustration}
-              imageUrl={product.imageUrl}
+              imageUrl={displayImageUrl}
               colorHex={selectedColor.hex}
-              alt={product.title}
-              className="h-60 w-60 sm:h-72 sm:w-72 object-contain"
+              alt={`${product.title} - ${selectedColor.name}`}
+              className="h-64 w-64 sm:h-76 sm:w-76 rounded-xl object-contain"
             />
           </div>
 

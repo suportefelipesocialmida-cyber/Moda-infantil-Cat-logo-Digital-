@@ -24,6 +24,7 @@ import {
   filterProducts,
   getCartTotals,
   makeCartItemKey,
+  resolveProductImage,
 } from './utils/catalogLogic';
 import {
   clearCatalogStorage,
@@ -96,7 +97,7 @@ export default function App() {
           unitPrice: product.unitPrice,
           priceLabel: product.priceLabel,
           illustration: product.illustration,
-          imageUrl: product.imageUrl,
+          imageUrl: resolveProductImage(product, colorName),
         },
       ];
     });
@@ -180,12 +181,7 @@ export default function App() {
 
   const bestSellers = useMemo(() => {
     const featured = products.filter((p) => p.bestSeller);
-    const extras = products.filter(
-      (p) =>
-        !p.bestSeller &&
-        (p.id === 'kit-6-pecas-azul-bebe' || p.id === 'toalha-soft-com-capuz-premium'),
-    );
-    return [...featured, ...extras];
+    return featured.length > 0 ? featured : products.slice(0, 4);
   }, [products]);
 
   const kitsProducts = useMemo(
@@ -196,8 +192,16 @@ export default function App() {
     () => products.filter((p) => p.categoryId === 'roupas'),
     [products],
   );
+  const vestidosProducts = useMemo(
+    () => products.filter((p) => p.categoryId === 'vestidos'),
+    [products],
+  );
   const enxovalProducts = useMemo(
     () => products.filter((p) => p.categoryId === 'enxoval'),
+    [products],
+  );
+  const bubaProducts = useMemo(
+    () => products.filter((p) => p.categoryId === 'buba'),
     [products],
   );
 
@@ -383,7 +387,7 @@ export default function App() {
                   </section>
                 )}
 
-                {/* Kits do bebê */}
+                {/* Kits e Bolsas */}
                 {kitsProducts.length > 0 && (
                   <section aria-labelledby="sec-kits" className="space-y-4">
                     <div className="text-center">
@@ -391,7 +395,7 @@ export default function App() {
                         id="sec-kits"
                         className="text-lg sm:text-xl font-bold text-gray-900"
                       >
-                        Kits do bebê
+                        Kits e Bolsas Maternidade
                       </h2>
                       <span
                         className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#E61573]"
@@ -421,7 +425,7 @@ export default function App() {
                         id="sec-roupas"
                         className="text-lg sm:text-xl font-bold text-gray-900"
                       >
-                        Roupas
+                        Roupas e Conjuntos
                       </h2>
                       <span
                         className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#E61573]"
@@ -443,6 +447,36 @@ export default function App() {
                   </section>
                 )}
 
+                {/* Vestidos */}
+                {vestidosProducts.length > 0 && (
+                  <section aria-labelledby="sec-vestidos" className="space-y-4">
+                    <div className="text-center">
+                      <h2
+                        id="sec-vestidos"
+                        className="text-lg sm:text-xl font-bold text-gray-900"
+                      >
+                        Vestidos e Batizado
+                      </h2>
+                      <span
+                        className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#E61573]"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+                      {vestidosProducts.map((product) => (
+                        <ProductCard
+                          key={product.id}
+                          product={product}
+                          onOpenDetails={(prod, color) =>
+                            setSelectedProductState({ product: prod, colorName: color })
+                          }
+                          onQuickAdd={handleQuickAdd}
+                        />
+                      ))}
+                    </div>
+                  </section>
+                )}
+
                 {/* Enxoval e banho */}
                 {enxovalProducts.length > 0 && (
                   <section aria-labelledby="sec-enxoval" className="space-y-4">
@@ -451,7 +485,7 @@ export default function App() {
                         id="sec-enxoval"
                         className="text-lg sm:text-xl font-bold text-gray-900"
                       >
-                        Enxoval e banho
+                        Enxoval e Banho
                       </h2>
                       <span
                         className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#E61573]"
@@ -460,6 +494,36 @@ export default function App() {
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
                       {enxovalProducts.map((product) => (
+                        <ProductCard
+                          key={product.id}
+                          product={product}
+                          onOpenDetails={(prod, color) =>
+                            setSelectedProductState({ product: prod, colorName: color })
+                          }
+                          onQuickAdd={handleQuickAdd}
+                        />
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+                {/* Buba e Passeio */}
+                {bubaProducts.length > 0 && (
+                  <section aria-labelledby="sec-buba" className="space-y-4">
+                    <div className="text-center">
+                      <h2
+                        id="sec-buba"
+                        className="text-lg sm:text-xl font-bold text-gray-900"
+                      >
+                        Buba, Cuidados e Passeio
+                      </h2>
+                      <span
+                        className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#E61573]"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+                      {bubaProducts.map((product) => (
                         <ProductCard
                           key={product.id}
                           product={product}

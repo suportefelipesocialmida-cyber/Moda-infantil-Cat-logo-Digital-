@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PRODUCTS, STORE_INFO } from '../data/catalog';
@@ -12,30 +14,53 @@ import {
   getCartTotals,
   makeCartItemKey,
   maskCep,
+  resolveProductImage,
 } from './catalogLogic';
 import { removeCatalogProduct, upsertCatalogProduct } from './catalogStorage';
 import type { CartItem } from '../types/catalog';
 
-test('filterProducts filters by category and accent-insensitive search query', () => {
-  const all = filterProducts(PRODUCTS, 'todos', '');
-  assert.equal(all.length, PRODUCTS.length);
+test('all catalog products and color variants reference existing cropped product images', () => {
+  assert.ok(PRODUCTS.length >= 45);
+  for (const product of PRODUCTS) {
+    assert.ok(product.imageUrl, `Missing imageUrl on ${product.id}`);
+    const mainFile = path.join(process.cwd(), 'public', product.imageUrl.replace(/^\//, ''));
+    assert.ok(fs.existsSync(mainFile), `File missing for ${product.id}: ${mainFile}`);
 
-  const kits = filterProducts(PRODUCTS, 'kits', '');
-  assert.equal(kits.length, 3);
+    for (const color of product.colors) {
+      if (color.imageUrl) {
+        const variantFile = path.join(process.cwd(), 'public', color.imageUrl.replace(/^\//, ''));
+        assert.ok(fs.existsSync(variantFile), `Variant image missing for ${product.id}/${color.name}: ${variantFile}`);
+      }
+    }
+  }
+});
 
-  const roupas = filterProducts(PRODUCTS, 'roupas', '');
-  assert.equal(roupas.length, 6);
+test('resolveProductImage selects the specific photo for each grouped color variant', () => {
+  const saida = PRODUCTS.find((p) => p.id === 'saida-maternidade-trico');
+  assert.ok(saida);
+  assert.equal(resolveProductImage(saida, 'Vermelho'), '/assets/products/saida-maternidade-vermelho.jpg');
+  assert.equal(resolveProductImage(saida, 'Rosa Antigo'), '/assets/products/saida-maternidade-rosa.jpg');
+  assert.equal(resolveProductImage(saida, 'Verde Musgo'), '/assets/products/saida-maternidade-verde.jpg');
 
-  const enxoval = filterProducts(PRODUCTS, 'enxoval', '');
-  assert.equal(enxoval.length, 5);
+  const mordedor = PRODUCTS.find((p) => p.id === 'mordedor-agua-buba');
+  assert.ok(mordedor);
+  assert.equal(resolveProductImage(mordedor, 'Mamadeira Rosa'), '/assets/products/mordedor-buba-mamadeira-rosa.jpg');
+});
 
-  const searchLilac = filterProducts(PRODUCTS, 'todos', 'lilas');
-  assert.equal(searchLilac.length, 2);
-  assert.equal(searchLilac[0].id, 'kit-6-pecas-lilas');
+test('filterProducts filters across all categories and accent-insensitive queries', () => {
+  assert.equal(filterProducts(PRODUCTS, 'todos', '').length, PRODUCTS.length);
+  assert.equal(filterProducts(PRODUCTS, 'kits', '').length, 3);
+  assert.equal(filterProducts(PRODUCTS, 'roupas', '').length, 20);
+  assert.equal(filterProducts(PRODUCTS, 'vestidos', '').length, 12);
+  assert.equal(filterProducts(PRODUCTS, 'enxoval', '').length, 6);
+  assert.equal(filterProducts(PRODUCTS, 'buba', '').length, 16);
 
-  const searchBandanaFromRoupas = filterProducts(PRODUCTS, 'roupas', 'bandana');
-  assert.equal(searchBandanaFromRoupas.length, 1);
-  assert.equal(searchBandanaFromRoupas[0].id, 'babador-bandana');
+  const searchMaternidade = filterProducts(PRODUCTS, 'todos', 'maternidade');
+  assert.ok(searchMaternidade.some((p) => p.id === 'saida-maternidade-trico'));
+
+  const searchMordedorFromRoupas = filterProducts(PRODUCTS, 'roupas', 'mordedor');
+  assert.equal(searchMordedorFromRoupas.length, 1);
+  assert.equal(searchMordedorFromRoupas[0].id, 'mordedor-agua-buba');
 });
 
 test('maskCep formats 8-digit Brazilian postal codes cleanly', () => {
@@ -61,42 +86,42 @@ test('calculateShippingByCep returns Aparecida de Goiânia / Goiânia same-day d
 test('getCartTotals computes item count, fixed-price subtotal, and consult flag', () => {
   const items: CartItem[] = [
     {
-      key: makeCartItemKey('combo-3-bodies-calca-vira-pe', 'Branco', 'P'),
-      productId: 'combo-3-bodies-calca-vira-pe',
-      title: 'Combo 3 bodies + calça vira pé',
-      sku: 'AFK-304',
-      colorName: 'Branco',
-      colorHex: '#F3F4F6',
-      size: 'P',
+      key: makeCartItemKey('saida-maternidade-trico', 'Vermelho', 'RN'),
+      productId: 'saida-maternidade-trico',
+      title: 'Saída de Maternidade em Tricô',
+      sku: 'AFK-101',
+      colorName: 'Vermelho',
+      colorHex: '#DC2626',
+      size: 'RN',
       quantity: 2,
-      unitPrice: 80,
-      priceLabel: 'Combo R$ 80,00',
-      illustration: 'combo-3-bodies',
+      unitPrice: 180,
+      priceLabel: 'R$ 180,00',
+      illustration: 'kit-azul-bebe',
     },
     {
-      key: makeCartItemKey('kit-6-pecas-azul-bebe', 'Azul Bebê', 'RN'),
-      productId: 'kit-6-pecas-azul-bebe',
-      title: 'Kit 6 peças azul bebê',
-      sku: 'AFK-201',
-      colorName: 'Azul Bebê',
-      colorHex: '#B8D4E8',
-      size: 'RN',
+      key: makeCartItemKey('kit-bolsa-maternidade-safari', 'Creme / Marrom Leãozinho', 'Único'),
+      productId: 'kit-bolsa-maternidade-safari',
+      title: 'Kit Bolsa e Mochila Maternidade Safári',
+      sku: 'AFK-102',
+      colorName: 'Creme / Marrom Leãozinho',
+      colorHex: '#6B4226',
+      size: 'Único',
       quantity: 1,
       unitPrice: null,
       priceLabel: 'Consulte o valor',
-      illustration: 'kit-azul-bebe',
+      illustration: 'kit-bege-verde',
     },
   ];
 
   const totals = getCartTotals(items);
   assert.equal(totals.totalCount, 3);
-  assert.equal(totals.knownSubtotal, 160);
+  assert.equal(totals.knownSubtotal, 360);
   assert.equal(totals.hasConsultItems, true);
 
   const msg = buildWhatsAppCartMessage(items, 'retirada');
-  assert.ok(msg.includes('Combo 3 bodies + calça vira pé'));
+  assert.ok(msg.includes('Saída de Maternidade em Tricô'));
   assert.ok(msg.includes('Retirar na loja'));
-  assert.ok(formatBrl(160).includes('160,00'));
+  assert.ok(formatBrl(360).includes('360,00'));
 });
 
 test('store WhatsApp number and approved order message include address quadra/lote/bairro and payment', () => {
@@ -105,17 +130,17 @@ test('store WhatsApp number and approved order message include address quadra/lo
 
   const items: CartItem[] = [
     {
-      key: makeCartItemKey('combo-3-bodies-calca-vira-pe', 'Branco', 'M'),
-      productId: 'combo-3-bodies-calca-vira-pe',
-      title: 'Combo 3 bodies + calça vira pé',
-      sku: 'AFK-304',
-      colorName: 'Branco',
-      colorHex: '#F3F4F6',
-      size: 'M',
+      key: makeCartItemKey('bicicleta-equilibrio-buba', 'Creme / Caramelo', 'Único (+12m)'),
+      productId: 'bicicleta-equilibrio-buba',
+      title: 'Bicicleta de Equilíbrio 4 Rodas Buba',
+      sku: 'AFK-501',
+      colorName: 'Creme / Caramelo',
+      colorHex: '#D6B892',
+      size: 'Único (+12m)',
       quantity: 1,
-      unitPrice: 80,
-      priceLabel: 'Combo R$ 80,00',
-      illustration: 'combo-3-bodies',
+      unitPrice: 229.9,
+      priceLabel: 'R$ 229,90',
+      illustration: 'kit-bege-verde',
     },
   ];
 
@@ -159,7 +184,7 @@ test('catalog CRUD helpers add, edit, and remove products cleanly', () => {
     categoryId: 'kits',
     description: 'Conjunto delicado para recém-nascido.',
     unitPrice: 95,
-    colors: [{ name: 'Rosa', hex: '#F472B6' }],
+    colors: [{ name: 'Rosa', hex: '#F472B6', imageUrl: '/assets/products/saida-maternidade-rosa.jpg' }],
     sizes: ['RN', 'P'],
     imageUrl: 'data:image/png;base64,AAA',
   });
@@ -167,18 +192,20 @@ test('catalog CRUD helpers add, edit, and remove products cleanly', () => {
   assert.equal(afterAdd.length, PRODUCTS.length + 1);
   assert.equal(afterAdd[0].title, 'Conjunto Pagão Floral');
   assert.equal(afterAdd[0].priceLabel.includes('95,00'), true);
+  assert.equal(afterAdd[0].colors[0].imageUrl, '/assets/products/saida-maternidade-rosa.jpg');
 
   const createdId = afterAdd[0].id;
   const afterEdit = upsertCatalogProduct(afterAdd, {
     id: createdId,
     title: 'Conjunto Pagão Floral Atualizado',
-    categoryId: 'kits',
+    categoryId: 'vestidos',
     description: 'Nova descrição.',
     unitPrice: null,
     colors: [{ name: 'Lilás', hex: '#C084FC' }],
     sizes: ['RN', 'P', 'M'],
   });
   assert.equal(afterEdit[0].title, 'Conjunto Pagão Floral Atualizado');
+  assert.equal(afterEdit[0].categoryId, 'vestidos');
   assert.equal(afterEdit[0].priceLabel, 'Consulte o valor');
   assert.deepEqual(afterEdit[0].sizes, ['RN', 'P', 'M']);
 

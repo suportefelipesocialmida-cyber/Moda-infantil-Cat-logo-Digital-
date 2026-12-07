@@ -14,6 +14,7 @@ import {
 import { CATEGORIES } from '../data/catalog';
 import type { CategoryId, ColorOption, Product } from '../types/catalog';
 import { verifyAdminCredentials } from '../utils/adminAuth';
+import { resolveProductImage } from '../utils/catalogLogic';
 import type { ProductDraft } from '../utils/catalogStorage';
 import { resizeImageFileToDataUrl } from '../utils/imageResize';
 import { ProductIllustration } from './ProductIllustration';
@@ -105,7 +106,7 @@ export function AdminPanelModal({
       unitPrice: product.unitPrice,
       colors: [...product.colors],
       sizes: [...product.sizes],
-      imageUrl: product.imageUrl ?? '',
+      imageUrl: resolveProductImage(product) ?? '',
       bestSeller: Boolean(product.bestSeller),
     });
     if (product.unitPrice !== null && product.unitPrice > 0) {
@@ -398,7 +399,7 @@ export function AdminPanelModal({
                   <div className="h-14 w-14 shrink-0 rounded-lg border border-gray-100 bg-white p-1 flex items-center justify-center">
                     <ProductIllustration
                       illustration={product.illustration}
-                      imageUrl={product.imageUrl}
+                      imageUrl={resolveProductImage(product)}
                       className="h-full w-full object-contain"
                     />
                   </div>

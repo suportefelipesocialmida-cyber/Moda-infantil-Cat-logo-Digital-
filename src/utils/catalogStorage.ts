@@ -1,7 +1,7 @@
 import { CATEGORIES, PRODUCTS } from '../data/catalog';
 import type { CategoryId, ColorOption, Product } from '../types/catalog';
 
-const CATALOG_STORAGE_KEY = 'presente_afeto_kids_catalog_v1';
+const CATALOG_STORAGE_KEY = 'presente_afeto_kids_catalog_v2';
 
 export interface ProductDraft {
   id?: string;
@@ -93,7 +93,11 @@ export function upsertCatalogProduct(
     .filter(Boolean);
   const cleanColors = draft.colors
     .filter((c) => c.name.trim().length > 0)
-    .map((c) => ({ name: c.name.trim(), hex: c.hex || '#E61573' }));
+    .map((c) => ({
+      name: c.name.trim(),
+      hex: c.hex || '#E61573',
+      ...(c.imageUrl?.trim() ? { imageUrl: c.imageUrl.trim() } : {}),
+    }));
 
   const resolvedSizes = cleanSizes.length > 0 ? cleanSizes : ['Único'];
   const resolvedColors =
@@ -154,6 +158,10 @@ export function upsertCatalogProduct(
     giftTag:
       draft.categoryId === 'kits'
         ? 'maternidade'
+        : draft.categoryId === 'vestidos'
+        ? 'festas'
+        : draft.categoryId === 'buba'
+        ? 'buba-passeio'
         : draft.categoryId === 'enxoval'
         ? 'banho'
         : 'dia-a-dia',

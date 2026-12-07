@@ -1,10 +1,17 @@
-export type CategoryId = 'todos' | 'kits' | 'roupas' | 'enxoval';
+export type CategoryId = 'todos' | 'kits' | 'roupas' | 'vestidos' | 'enxoval' | 'buba';
 
-export type GiftOccasionId = 'all' | 'maternidade' | 'dia-a-dia' | 'banho';
+export type GiftOccasionId =
+  | 'all'
+  | 'maternidade'
+  | 'dia-a-dia'
+  | 'festas'
+  | 'banho'
+  | 'buba-passeio';
 
 export interface ColorOption {
   name: string;
   hex: string;
+  imageUrl?: string;
 }
 
 export type IllustrationKey =

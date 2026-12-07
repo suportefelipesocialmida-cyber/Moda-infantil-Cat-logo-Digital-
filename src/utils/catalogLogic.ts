@@ -56,6 +56,22 @@ export function filterProducts(
   });
 }
 
+export function resolveProductImage(
+  product: Product,
+  colorName?: string,
+): string | undefined {
+  if (colorName) {
+    const matched = product.colors.find(
+      (c) => normalizeText(c.name) === normalizeText(colorName),
+    );
+    if (matched?.imageUrl) {
+      return matched.imageUrl;
+    }
+  }
+  const firstColorWithImage = product.colors.find((c) => Boolean(c.imageUrl));
+  return product.imageUrl ?? firstColorWithImage?.imageUrl;
+}
+
 export function maskCep(raw: string): string {
   const digits = raw.replace(/\D/g, '').slice(0, 8);
   if (digits.length <= 5) {

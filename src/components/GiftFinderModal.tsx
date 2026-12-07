@@ -15,22 +15,34 @@ const GIFT_OPTIONS: {
   giftTag: GiftOccasionId;
 }[] = [
   {
-    title: 'Chegada do bebê e maternidade',
-    subtitle: 'Kits completos de 6 peças com manta, macacão, luva e sapatinho',
+    title: 'Saída de maternidade e bolsas',
+    subtitle: 'Saídas em tricô macio e kits completos de mochila e bolsa maternidade',
     category: 'kits',
     giftTag: 'maternidade',
   },
   {
-    title: 'Roupinhas confortáveis para o dia a dia',
-    subtitle: 'Bodies canelados 100% algodão, combos, shortinhos e conjuntos',
+    title: 'Roupinhas e conjuntos infantis',
+    subtitle: 'Conjuntos verão, moletons de inverno, jardineiras e social para meninos e meninas',
     category: 'roupas',
     giftTag: 'dia-a-dia',
   },
   {
-    title: 'Enxoval e hora do banho',
-    subtitle: 'Toalhas com capuz, fraldas de tecido premium e babadores bandana',
+    title: 'Vestidos de festa, batizado e passeio',
+    subtitle: 'Vestidos de tule bordado, batizado Rocicler, lese e algodão delicado',
+    category: 'vestidos',
+    giftTag: 'festas',
+  },
+  {
+    title: 'Enxoval, banho e soninho',
+    subtitle: 'Kits coordenados, toalhas fralda com capuz, naninhas, travesseiros e fraldinhas',
     category: 'enxoval',
     giftTag: 'banho',
+  },
+  {
+    title: 'Buba Care, mamadeiras e passeio',
+    subtitle: 'Linha Buba Care, chupetas, prendedores, mordedores, bicicleta e carrinho',
+    category: 'buba',
+    giftTag: 'buba-passeio',
   },
   {
     title: 'Ver todo o catálogo Presente Afeto Kids',

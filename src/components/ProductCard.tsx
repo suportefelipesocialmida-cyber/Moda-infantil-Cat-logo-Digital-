@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ShoppingBag } from 'lucide-react';
 import type { Product } from '../types/catalog';
+import { resolveProductImage } from '../utils/catalogLogic';
 import { ProductIllustration } from './ProductIllustration';
 
 interface ProductCardProps {
@@ -17,7 +18,13 @@ export function ProductCard({
   compactWidth = false,
 }: ProductCardProps) {
   const [selectedColorIndex, setSelectedColorIndex] = useState(0);
+
+  useEffect(() => {
+    setSelectedColorIndex(0);
+  }, [product.id]);
+
   const selectedColor = product.colors[selectedColorIndex] ?? product.colors[0];
+  const displayImageUrl = resolveProductImage(product, selectedColor?.name);
 
   return (
     <article
@@ -26,19 +33,19 @@ export function ProductCard({
       }`}
     >
       {/* Product Image Box */}
-      <div className="relative aspect-[4/4.3] w-full bg-white px-2.5 pt-2.5 pb-1">
+      <div className="relative aspect-[4/4.3] w-full bg-white px-2 pt-2 pb-1">
         <button
           type="button"
           onClick={() => onOpenDetails(product, selectedColor?.name)}
           aria-label={`Ver detalhes de ${product.title}`}
-          className="h-full w-full flex items-center justify-center cursor-pointer"
+          className="h-full w-full flex items-center justify-center rounded-lg overflow-hidden cursor-pointer"
         >
           <ProductIllustration
             illustration={product.illustration}
-            imageUrl={product.imageUrl}
+            imageUrl={displayImageUrl}
             colorHex={selectedColor?.hex}
-            alt={product.title}
-            className="h-full w-full max-h-[185px] object-contain transition-transform duration-200 hover:scale-[1.03]"
+            alt={`${product.title}${selectedColor?.name ? ` - ${selectedColor.name}` : ''}`}
+            className="h-full w-full max-h-[195px] object-contain transition-transform duration-200 hover:scale-[1.03]"
           />
         </button>
 
