@@ -27,15 +27,15 @@ export function SizeGuideModal({ open, onClose }: SizeGuideModalProps) {
         className="w-full max-w-lg rounded-2xl bg-white shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-gray-200 px-5 py-4">
-          <h2 id="size-guide-title" className="text-base font-bold text-gray-900">
+        <div className="flex items-center justify-between border-b border-[#E6D3B1] bg-[#FAF2E1]/70 px-5 py-4">
+          <h2 id="size-guide-title" className="text-base font-bold text-[#2B1D17]">
             Guia de tamanhos — Presente Afeto Kids
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Fechar guia de tamanhos"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100 cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-gray-600 hover:bg-[#F3E5C8] cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -46,9 +46,9 @@ export function SizeGuideModal({ open, onClose }: SizeGuideModalProps) {
             Use a tabela abaixo como referência aproximada para escolher a numeração ideal do seu bebê:
           </p>
 
-          <div className="overflow-x-auto rounded-xl border border-gray-200">
+          <div className="overflow-x-auto rounded-xl border border-[#E6D3B1]">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-gray-50 text-gray-700 border-b border-gray-200">
+              <thead className="bg-[#FAF2E1] text-[#4A251B] border-b border-[#E6D3B1]">
                 <tr>
                   <th className="px-3 py-2.5 font-semibold">Tamanho</th>
                   <th className="px-3 py-2.5 font-semibold">Idade</th>
@@ -56,7 +56,7 @@ export function SizeGuideModal({ open, onClose }: SizeGuideModalProps) {
                   <th className="px-3 py-2.5 font-semibold">Altura</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200 tabular-nums">
+              <tbody className="divide-y divide-[#E6D3B1]/70 tabular-nums">
                 {SIZE_GUIDE_ROWS.map((row) => (
                   <tr key={row.size} className="hover:bg-gray-50/70">
                     <td className="px-3 py-2.5 font-bold text-gray-900">{row.size}</td>

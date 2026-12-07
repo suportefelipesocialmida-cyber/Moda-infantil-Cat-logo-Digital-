@@ -298,8 +298,8 @@ export function CartDrawer({
                 <ArrowLeft className="h-4 w-4" />
               </button>
             )}
-            <ShoppingBag className="h-5 w-5 text-[#0B533C]" />
-            <h2 className="text-base font-bold text-gray-900">
+            <ShoppingBag className="h-5 w-5 text-[#B85035]" />
+            <h2 className="text-base font-bold text-[#2B1D17]">
               {step === 'bag' && `Sua sacola (${totalCount})`}
               {step === 'address' && 'Endereço para entrega'}
               {step === 'payment' && 'Opção de pagamento'}
@@ -311,7 +311,7 @@ export function CartDrawer({
             type="button"
             onClick={handleCloseDrawer}
             aria-label="Fechar sacola"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100 cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-gray-600 hover:bg-[#FAF2E1] cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -319,22 +319,22 @@ export function CartDrawer({
 
         {/* Step Indicator */}
         {step !== 'approved' && items.length > 0 && (
-          <div className="grid grid-cols-3 border-b border-gray-100 bg-gray-50/80 px-5 py-2 text-[11px] font-semibold text-center shrink-0">
-            <span className={step === 'bag' ? 'text-[#E61573]' : 'text-emerald-700'}>
+          <div className="grid grid-cols-3 border-b border-[#E6D3B1] bg-[#FAF2E1]/80 px-5 py-2 text-[11px] font-semibold text-center shrink-0">
+            <span className={step === 'bag' ? 'text-[#B85035]' : 'text-[#1BA94C]'}>
               1. Sacola
             </span>
             <span
               className={
                 step === 'address'
-                  ? 'text-[#E61573]'
+                  ? 'text-[#B85035]'
                   : step === 'payment'
-                  ? 'text-emerald-700'
+                  ? 'text-[#1BA94C]'
                   : 'text-gray-400'
               }
             >
               2. Endereço
             </span>
-            <span className={step === 'payment' ? 'text-[#E61573]' : 'text-gray-400'}>
+            <span className={step === 'payment' ? 'text-[#B85035]' : 'text-gray-400'}>
               3. Pagamento
             </span>
           </div>
@@ -358,7 +358,7 @@ export function CartDrawer({
                   <button
                     type="button"
                     onClick={handleCloseDrawer}
-                    className="mt-5 rounded-lg bg-[#0B533C] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#084230] cursor-pointer"
+                    className="mt-5 rounded-lg bg-[#B85035] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#9E4129] cursor-pointer"
                   >
                     Explorar catálogo
                   </button>
@@ -432,17 +432,17 @@ export function CartDrawer({
                   ))}
 
                   {/* Live CEP auto-lookup right inside the Bag */}
-                  <div className="rounded-xl border border-gray-200 bg-gray-50/70 p-3.5 space-y-2.5">
+                  <div className="rounded-xl border border-[#E6D3B1] bg-[#FAF2E1]/75 p-3.5 space-y-2.5">
                     <div className="flex items-center justify-between">
                       <label
                         htmlFor="bag-cep-input"
-                        className="text-xs font-bold text-gray-900 flex items-center gap-1.5"
+                        className="text-xs font-bold text-[#2B1D17] flex items-center gap-1.5"
                       >
-                        <Truck className="h-3.5 w-3.5 text-[#0B533C]" />
+                        <Truck className="h-3.5 w-3.5 text-[#B85035]" />
                         <span>Digite seu CEP (busca automática)</span>
                       </label>
                       {cepSearching && (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin text-[#E61573]" />
+                        <Loader2 className="h-3.5 w-3.5 animate-spin text-[#B85035]" />
                       )}
                     </div>
 
@@ -454,17 +454,17 @@ export function CartDrawer({
                       onChange={(e) => handleCepChange(e.target.value)}
                       placeholder="00000-000"
                       aria-label="CEP na sacola"
-                      className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#E61573] focus:outline-none tabular-nums"
+                      className="w-full rounded-lg border border-[#E6D3B1] bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#B85035] focus:outline-none tabular-nums"
                     />
 
                     {cepFeedback && (
-                      <p className="text-[11px] font-medium text-emerald-700">
+                      <p className="text-[11px] font-medium text-[#9E4129]">
                         {cepFeedback}
                       </p>
                     )}
 
                     {shippingResult && (
-                      <div className="space-y-1.5 pt-1 border-t border-gray-200">
+                      <div className="space-y-1.5 pt-1 border-t border-[#E6D3B1]">
                         {shippingResult.options.map((opt) => (
                           <div
                             key={opt.id}
@@ -473,7 +473,7 @@ export function CartDrawer({
                             <span className="text-gray-700">
                               {opt.label} ({opt.eta})
                             </span>
-                            <span className="font-bold text-[#0B533C] tabular-nums">
+                            <span className="font-bold text-[#B85035] tabular-nums">
                               {opt.priceText}
                             </span>
                           </div>
@@ -486,15 +486,15 @@ export function CartDrawer({
             </div>
 
             {items.length > 0 && (
-              <div className="border-t border-gray-200 bg-gray-50 p-4 space-y-3 shrink-0">
+              <div className="border-t border-[#E6D3B1] bg-[#FAF2E1]/65 p-4 space-y-3 shrink-0">
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setDeliveryMode('entrega')}
                     className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                       deliveryMode === 'entrega'
-                        ? 'border-[#0B533C] bg-[#0B533C] text-white'
-                        : 'border-gray-300 bg-white text-gray-700'
+                        ? 'border-[#B85035] bg-[#B85035] text-white'
+                        : 'border-[#E6D3B1] bg-white text-[#4A251B]'
                     }`}
                   >
                     Entrega em casa
@@ -504,8 +504,8 @@ export function CartDrawer({
                     onClick={() => setDeliveryMode('retirada')}
                     className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                       deliveryMode === 'retirada'
-                        ? 'border-[#0B533C] bg-[#0B533C] text-white'
-                        : 'border-gray-300 bg-white text-gray-700'
+                        ? 'border-[#B85035] bg-[#B85035] text-white'
+                        : 'border-[#E6D3B1] bg-white text-[#4A251B]'
                     }`}
                   >
                     Retirar na loja
@@ -523,7 +523,7 @@ export function CartDrawer({
                 <button
                   type="button"
                   onClick={() => setStep('address')}
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#E61573] py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#C90F63] transition-colors cursor-pointer"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#B85035] py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#9E4129] transition-colors cursor-pointer"
                 >
                   <span>Continuar</span>
                   <ArrowRight className="h-4 w-4" />
@@ -554,8 +554,8 @@ export function CartDrawer({
                   }}
                   className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                     deliveryMode === 'entrega'
-                      ? 'border-[#0B533C] bg-[#0B533C] text-white'
-                      : 'border-gray-300 bg-white text-gray-700'
+                      ? 'border-[#B85035] bg-[#B85035] text-white'
+                      : 'border-[#E6D3B1] bg-white text-[#4A251B]'
                   }`}
                 >
                   Entrega em casa
@@ -568,8 +568,8 @@ export function CartDrawer({
                   }}
                   className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                     deliveryMode === 'retirada'
-                      ? 'border-[#0B533C] bg-[#0B533C] text-white'
-                      : 'border-gray-300 bg-white text-gray-700'
+                      ? 'border-[#B85035] bg-[#B85035] text-white'
+                      : 'border-[#E6D3B1] bg-white text-[#4A251B]'
                   }`}
                 >
                   Retirar na loja
@@ -592,7 +592,7 @@ export function CartDrawer({
                     setAddressError(null);
                   }}
                   placeholder="Seu nome completo"
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-[#E61573] focus:outline-none"
+                  className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-[#B85035] focus:outline-none"
                 />
               </div>
 
@@ -613,13 +613,13 @@ export function CartDrawer({
                     setAddressError(null);
                   }}
                   placeholder="(62) 99999-9999"
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-[#E61573] focus:outline-none tabular-nums"
+                  className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-[#B85035] focus:outline-none tabular-nums"
                 />
               </div>
 
               {deliveryMode === 'retirada' ? (
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs text-gray-700 space-y-1">
-                  <p className="font-bold text-[#0B533C] flex items-center gap-1.5">
+                <div className="rounded-xl border border-[#E6D3B1] bg-[#FAF2E1]/80 p-3.5 text-xs text-gray-700 space-y-1">
+                  <p className="font-bold text-[#9E4129] flex items-center gap-1.5">
                     <MapPin className="h-4 w-4" />
                     <span>Retirada gratuita na loja</span>
                   </p>
@@ -637,7 +637,7 @@ export function CartDrawer({
                         CEP * (busca automática ao digitar)
                       </label>
                       {cepSearching && (
-                        <span className="inline-flex items-center gap-1 text-[11px] text-[#E61573]">
+                        <span className="inline-flex items-center gap-1 text-[11px] text-[#B85035]">
                           <Loader2 className="h-3 w-3 animate-spin" />
                           Buscando...
                         </span>
@@ -650,7 +650,7 @@ export function CartDrawer({
                       value={cep}
                       onChange={(e) => handleCepChange(e.target.value)}
                       placeholder="00000-000"
-                      className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-[#E61573] focus:outline-none tabular-nums"
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-[#B85035] focus:outline-none tabular-nums"
                     />
                   </div>
 
@@ -670,7 +670,7 @@ export function CartDrawer({
                         setAddressError(null);
                       }}
                       placeholder="Ex: Av. Independência"
-                      className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-[#E61573] focus:outline-none"
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-[#B85035] focus:outline-none"
                     />
                   </div>
 
@@ -688,7 +688,7 @@ export function CartDrawer({
                         value={quadra}
                         onChange={(e) => setQuadra(e.target.value)}
                         placeholder="Ex: 39"
-                        className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-[#E61573] focus:outline-none"
+                        className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-[#B85035] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -704,7 +704,7 @@ export function CartDrawer({
                         value={lote}
                         onChange={(e) => setLote(e.target.value)}
                         placeholder="Ex: 18"
-                        className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-[#E61573] focus:outline-none"
+                        className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-[#B85035] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -723,7 +723,7 @@ export function CartDrawer({
                         value={numberComplement}
                         onChange={(e) => setNumberComplement(e.target.value)}
                         placeholder="Ex: Casa 02"
-                        className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-[#E61573] focus:outline-none"
+                        className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-[#B85035] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -742,7 +742,7 @@ export function CartDrawer({
                           setAddressError(null);
                         }}
                         placeholder="Ex: Independência"
-                        className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-[#E61573] focus:outline-none"
+                        className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-[#B85035] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -760,7 +760,7 @@ export function CartDrawer({
                       value={cityState}
                       onChange={(e) => setCityState(e.target.value)}
                       placeholder="Ex: Aparecida de Goiânia - GO"
-                      className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-[#E61573] focus:outline-none"
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-[#B85035] focus:outline-none"
                     />
                   </div>
 
@@ -777,7 +777,7 @@ export function CartDrawer({
                       value={reference}
                       onChange={(e) => setReference(e.target.value)}
                       placeholder="Ex: Próximo ao supermercado"
-                      className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-[#E61573] focus:outline-none"
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-[#B85035] focus:outline-none"
                     />
                   </div>
                 </>
@@ -793,10 +793,10 @@ export function CartDrawer({
               )}
             </div>
 
-            <div className="border-t border-gray-200 bg-gray-50 p-4 shrink-0">
+            <div className="border-t border-[#E6D3B1] bg-[#FAF2E1]/65 p-4 shrink-0">
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#E61573] py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#C90F63] transition-colors cursor-pointer"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#B85035] py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#9E4129] transition-colors cursor-pointer"
               >
                 <span>Continuar para pagamento</span>
                 <ArrowRight className="h-4 w-4" />
@@ -823,14 +823,14 @@ export function CartDrawer({
                       onClick={() => setPaymentMethod(id)}
                       className={`flex w-full items-center gap-3 rounded-xl border-2 p-3.5 text-left transition-all cursor-pointer ${
                         selected
-                          ? 'border-[#0B533C] bg-emerald-50/50'
-                          : 'border-gray-200 bg-white hover:border-gray-300'
+                          ? 'border-[#B85035] bg-[#FAF2E1]/80'
+                          : 'border-gray-200 bg-white hover:border-[#E6D3B1]'
                       }`}
                     >
                       <div
                         className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
                           selected
-                            ? 'bg-[#0B533C] text-white'
+                            ? 'bg-[#B85035] text-white'
                             : 'bg-gray-100 text-gray-600'
                         }`}
                       >
@@ -843,7 +843,7 @@ export function CartDrawer({
                       <span
                         className={`flex h-5 w-5 items-center justify-center rounded-full border ${
                           selected
-                            ? 'border-[#0B533C] bg-[#0B533C] text-white'
+                            ? 'border-[#B85035] bg-[#B85035] text-white'
                             : 'border-gray-300'
                         }`}
                       >
@@ -868,7 +868,7 @@ export function CartDrawer({
                     value={cashChangeFor}
                     onChange={(e) => setCashChangeFor(e.target.value)}
                     placeholder="Ex: R$ 100,00"
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-[#0B533C] focus:outline-none"
+                    className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-[#B85035] focus:outline-none"
                   />
                 </div>
               )}

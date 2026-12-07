@@ -125,8 +125,8 @@ test('getCartTotals computes item count, fixed-price subtotal, and consult flag'
 });
 
 test('store WhatsApp number and approved order message include address quadra/lote/bairro and payment', () => {
-  assert.equal(STORE_INFO.whatsappNumber, '5562993059765');
-  assert.ok(buildWhatsAppInquiryUrl('Teste').startsWith('https://wa.me/5562993059765'));
+  assert.equal(STORE_INFO.whatsappNumber, '556295575335');
+  assert.ok(buildWhatsAppInquiryUrl('Teste').startsWith('https://wa.me/556295575335'));
 
   const items: CartItem[] = [
     {

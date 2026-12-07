@@ -227,7 +227,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-gray-900">
+    <div className="min-h-screen flex flex-col bg-white text-[#2B1D17]">
       <AnnouncementBar />
 
       <Header
@@ -270,14 +270,14 @@ export default function App() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Digite sua busca..."
                 aria-label="Buscar produtos"
-                className="w-full rounded-full border border-gray-200 bg-white py-3 pl-11 pr-10 text-sm text-gray-900 placeholder:text-gray-400 shadow-xs focus:border-[#E61573] focus:outline-none"
+                className="w-full rounded-full border border-[#E6D3B1] bg-white py-3 pl-11 pr-10 text-sm text-gray-900 placeholder:text-gray-400 shadow-xs focus:border-[#B85035] focus:outline-none"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Limpar busca"
-                  className="absolute right-3 flex h-7 w-7 items-center justify-center rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-700 cursor-pointer"
+                  className="absolute right-3 flex h-7 w-7 items-center justify-center rounded-full text-gray-400 hover:bg-[#FAF2E1] hover:text-gray-700 cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -287,11 +287,11 @@ export default function App() {
 
           {/* Store Intro Hero */}
           <section className="text-center space-y-2.5 max-w-xl mx-auto">
-            <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#52372C] leading-relaxed">
               Enxoval • Infantil • Baby • Juvenil. Qualidade e carinho esperando por você.
             </p>
 
-            <div className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-gray-700">
+            <div className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-[#4A251B]">
               <span
                 className="h-2.5 w-2.5 rounded-full bg-[#16A34A]"
                 aria-hidden="true"
@@ -303,21 +303,21 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setGiftFinderOpen(true)}
-                className="inline-flex items-center justify-center rounded-full bg-[#E61573] px-7 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#C90F63] cursor-pointer"
+                className="inline-flex items-center justify-center rounded-full bg-[#B85035] px-7 py-3 text-sm font-semibold text-white shadow-sm ring-2 ring-[#F3E5C8] transition-colors hover:bg-[#9E4129] cursor-pointer"
               >
                 Encontre o presente perfeito
               </button>
             </div>
           </section>
 
-          <hr className="border-0 border-t border-gray-200" />
+          <hr className="border-0 border-t border-[#E6D3B1]" />
 
           {/* Catalog Sections */}
           <div ref={catalogTopRef} className="space-y-8 pt-1">
             {isFiltered ? (
               <section aria-label="Resultados filtrados" className="space-y-4">
                 <div className="flex items-center justify-between gap-3">
-                  <h2 className="text-lg sm:text-xl font-bold text-gray-900">
+                  <h2 className="text-lg sm:text-xl font-bold text-[#2B1D17]">
                     {searchQuery.trim()
                       ? `Resultados para "${searchQuery.trim()}"`
                       : activeCategoryLabel}
@@ -329,7 +329,7 @@ export default function App() {
                       setGiftFilter('all');
                       setActiveCategory('todos');
                     }}
-                    className="text-xs font-semibold text-[#0B533C] underline underline-offset-2 cursor-pointer"
+                    className="text-xs font-semibold text-[#B85035] underline underline-offset-2 cursor-pointer"
                   >
                     Limpar filtros
                   </button>
@@ -398,7 +398,7 @@ export default function App() {
                         Kits e Bolsas Maternidade
                       </h2>
                       <span
-                        className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#E61573]"
+                        className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#D27556]"
                         aria-hidden="true"
                       />
                     </div>
@@ -428,7 +428,7 @@ export default function App() {
                         Roupas e Conjuntos
                       </h2>
                       <span
-                        className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#E61573]"
+                        className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#D27556]"
                         aria-hidden="true"
                       />
                     </div>
@@ -458,7 +458,7 @@ export default function App() {
                         Vestidos e Batizado
                       </h2>
                       <span
-                        className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#E61573]"
+                        className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#D27556]"
                         aria-hidden="true"
                       />
                     </div>
@@ -488,7 +488,7 @@ export default function App() {
                         Enxoval e Banho
                       </h2>
                       <span
-                        className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#E61573]"
+                        className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#D27556]"
                         aria-hidden="true"
                       />
                     </div>
@@ -518,7 +518,7 @@ export default function App() {
                         Buba, Cuidados e Passeio
                       </h2>
                       <span
-                        className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#E61573]"
+                        className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#D27556]"
                         aria-hidden="true"
                       />
                     </div>
@@ -545,7 +545,7 @@ export default function App() {
                     {activeCategoryLabel}
                   </h2>
                   <span
-                    className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#E61573]"
+                    className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#D27556]"
                     aria-hidden="true"
                   />
                 </div>

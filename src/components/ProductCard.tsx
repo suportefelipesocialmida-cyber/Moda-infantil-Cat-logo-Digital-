@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { ShoppingBag } from 'lucide-react';
 import type { Product } from '../types/catalog';
 import { resolveProductImage } from '../utils/catalogLogic';
 import { ProductIllustration } from './ProductIllustration';
@@ -28,7 +27,7 @@ export function ProductCard({
 
   return (
     <article
-      className={`flex flex-col rounded-xl border border-gray-200 bg-white overflow-hidden transition-shadow duration-200 hover:shadow-md ${
+      className={`flex flex-col rounded-xl border border-[#E6D3B1] bg-white overflow-hidden transition-all duration-200 hover:border-[#D27556]/65 hover:shadow-md ${
         compactWidth ? 'w-[184px] sm:w-[215px] shrink-0 lg:w-auto' : 'w-full'
       }`}
     >
@@ -58,23 +57,52 @@ export function ProductCard({
           }}
           aria-label={`Adicionar ${product.title} à sacola`}
           title="Adicionar à sacola"
-          className="absolute bottom-2.5 right-2.5 flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-800 shadow-sm transition-colors hover:bg-gray-50 hover:border-gray-300 cursor-pointer"
+          className="absolute bottom-2.5 right-2.5 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#1F4A36] bg-white text-[#1E232B] shadow-[0_3px_10px_rgba(0,0,0,0.14)] transition-transform duration-150 hover:scale-105 hover:bg-[#F7FAF8] cursor-pointer"
         >
-          <ShoppingBag className="h-4 w-4" />
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            className="h-[22px] w-[22px]"
+            aria-hidden="true"
+          >
+            {/* Alça superior arredondada da sacola */}
+            <path
+              d="M8.5 7.75V6a2.5 2.5 0 0 1 5 0v1.75"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {/* Corpo da sacola aberto no canto inferior direito para o + */}
+            <path
+              d="M11.5 18.5h-6a1 1 0 0 1-1-1v-8.75a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1V12"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {/* Símbolo + */}
+            <path
+              d="M17.25 14.75v5M14.75 17.25h5"
+              stroke="currentColor"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+            />
+          </svg>
         </button>
       </div>
 
       {/* Product Body */}
-      <div className="flex flex-1 flex-col p-3 sm:p-3.5">
-        <span className="text-[10px] font-medium uppercase tracking-wider text-gray-500">
+      <div className="flex flex-1 flex-col p-3 sm:p-3.5 bg-white">
+        <span className="text-[10px] font-medium uppercase tracking-wider text-[#9C6653]">
           {product.brand}
         </span>
 
-        <h3 className="mt-0.5 text-[13px] sm:text-sm font-bold leading-snug text-gray-900">
+        <h3 className="mt-0.5 text-[13px] sm:text-sm font-bold leading-snug text-[#2B1D17]">
           <button
             type="button"
             onClick={() => onOpenDetails(product, selectedColor?.name)}
-            className="text-left hover:text-[#0B533C] transition-colors cursor-pointer"
+            className="text-left hover:text-[#B85035] transition-colors cursor-pointer"
           >
             {product.title}
           </button>
@@ -128,7 +156,7 @@ export function ProductCard({
           <button
             type="button"
             onClick={() => onOpenDetails(product, selectedColor?.name)}
-            className="w-full rounded-lg bg-[#0B533C] py-2.5 text-center text-xs font-semibold text-white transition-colors hover:bg-[#084230] cursor-pointer"
+            className="w-full rounded-lg bg-[#B85035] py-2.5 text-center text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#9E4129] cursor-pointer"
           >
             Detalhes
           </button>

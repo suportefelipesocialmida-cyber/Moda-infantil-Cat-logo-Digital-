@@ -224,7 +224,7 @@ export function ProductDetailModal({
                     aria-label={`Selecionar cor ${color.name}`}
                     className={`flex h-11 w-11 items-center justify-center rounded-lg border-2 p-1 transition-all cursor-pointer ${
                       active
-                        ? 'border-[#3B82F6] shadow-xs'
+                        ? 'border-[#B85035] shadow-xs'
                         : 'border-gray-200 hover:border-gray-400'
                     }`}
                   >
@@ -261,10 +261,10 @@ export function ProductDetailModal({
                     }}
                     className={`min-w-[46px] rounded-lg border px-3.5 py-2.5 text-sm font-semibold transition-colors cursor-pointer tabular-nums ${
                       active
-                        ? 'border-[#0B533C] bg-[#0B533C] text-white'
+                        ? 'border-[#B85035] bg-[#B85035] text-white'
                         : sizeError
                         ? 'border-red-400 bg-red-50 text-gray-900 hover:border-red-500'
-                        : 'border-gray-300 bg-white text-gray-800 hover:border-gray-900'
+                        : 'border-gray-300 bg-white text-gray-800 hover:border-[#B85035]'
                     }`}
                   >
                     {size}
@@ -304,7 +304,7 @@ export function ProductDetailModal({
           <button
             type="button"
             onClick={handleAdd}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0B533C] py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#084230] cursor-pointer"
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#B85035] py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#9E4129] cursor-pointer"
           >
             <ShoppingBag className="h-4 w-4" />
             <span>{addedFeedback ? 'Adicionado à sacola!' : 'Adicionar à sacola'}</span>
@@ -330,11 +330,11 @@ export function ProductDetailModal({
                 }}
                 placeholder="00000-000"
                 aria-label="CEP para cálculo de frete"
-                className="flex-1 rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#0B533C] focus:outline-none tabular-nums"
+                className="flex-1 rounded-lg border border-[#E6D3B1] px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#B85035] focus:outline-none tabular-nums"
               />
               <button
                 type="submit"
-                className="rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-gray-900 hover:bg-gray-50 transition-colors cursor-pointer"
+                className="rounded-lg border border-[#E6D3B1] bg-[#FAF2E1] px-5 py-2.5 text-sm font-semibold text-[#4A251B] hover:bg-[#F3E5C8] transition-colors cursor-pointer"
               >
                 Calcular
               </button>
@@ -349,7 +349,7 @@ export function ProductDetailModal({
             </button>
 
             {showCepHelper && (
-              <div className="mt-2 rounded-lg bg-gray-50 border border-gray-200 p-3 text-xs text-gray-700 space-y-1.5">
+              <div className="mt-2 rounded-lg bg-[#FAF2E1]/80 border border-[#E6D3B1] p-3 text-xs text-gray-700 space-y-1.5">
                 <p>
                   Está em Aparecida de Goiânia ou Goiânia? Use um CEP da região (ex:{' '}
                   <button
@@ -359,7 +359,7 @@ export function ProductDetailModal({
                       setCepError(null);
                       setShippingResult(calculateShippingByCep('74000-000'));
                     }}
-                    className="font-semibold text-[#0B533C] underline cursor-pointer"
+                    className="font-semibold text-[#B85035] underline cursor-pointer"
                   >
                     74000-000
                   </button>
@@ -373,20 +373,20 @@ export function ProductDetailModal({
             )}
 
             {shippingResult && (
-              <div className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50/70 p-3 space-y-2">
-                <p className="text-xs font-semibold text-gray-800">
+              <div className="mt-3 rounded-lg border border-[#E6D3B1] bg-[#FAF2E1]/85 p-3 space-y-2">
+                <p className="text-xs font-semibold text-[#4A251B]">
                   CEP {shippingResult.cep} — {shippingResult.regionLabel}
                 </p>
                 {shippingResult.options.map((opt) => (
                   <div
                     key={opt.id}
-                    className="flex items-center justify-between text-xs border-t border-emerald-200/70 pt-2"
+                    className="flex items-center justify-between text-xs border-t border-[#E6D3B1] pt-2"
                   >
                     <div>
                       <p className="font-semibold text-gray-900">{opt.label}</p>
                       <p className="text-gray-600">{opt.eta}</p>
                     </div>
-                    <span className="font-bold text-[#0B533C] tabular-nums">{opt.priceText}</span>
+                    <span className="font-bold text-[#B85035] tabular-nums">{opt.priceText}</span>
                   </div>
                 ))}
               </div>
@@ -466,7 +466,7 @@ export function ProductDetailModal({
                   <button
                     type="button"
                     onClick={onOpenSizeGuide}
-                    className="font-medium text-gray-900 underline underline-offset-2 hover:text-[#0B533C] cursor-pointer"
+                    className="font-medium text-[#B85035] underline underline-offset-2 hover:text-[#9E4129] cursor-pointer"
                   >
                     Ver guia de tamanhos
                   </button>

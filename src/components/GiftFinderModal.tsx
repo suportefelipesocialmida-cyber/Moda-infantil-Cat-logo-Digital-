@@ -71,10 +71,10 @@ export function GiftFinderModal({
         className="w-full max-w-md rounded-2xl bg-white shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-gray-200 px-5 py-4">
+        <div className="flex items-center justify-between border-b border-[#E6D3B1] bg-[#FAF2E1]/70 px-5 py-4">
           <div className="flex items-center gap-2">
-            <Gift className="h-5 w-5 text-[#E61573]" />
-            <h2 id="gift-finder-title" className="text-base font-bold text-gray-900">
+            <Gift className="h-5 w-5 text-[#B85035]" />
+            <h2 id="gift-finder-title" className="text-base font-bold text-[#2B1D17]">
               Encontre o presente perfeito
             </h2>
           </div>
@@ -82,7 +82,7 @@ export function GiftFinderModal({
             type="button"
             onClick={onClose}
             aria-label="Fechar filtro de presentes"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100 cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-gray-600 hover:bg-[#F3E5C8] cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -97,9 +97,9 @@ export function GiftFinderModal({
                 onSelectGiftOption(opt.category, opt.giftTag);
                 onClose();
               }}
-              className="w-full rounded-xl border border-gray-200 bg-white p-3.5 text-left transition-colors hover:border-[#E61573] hover:bg-[#E61573]/5 cursor-pointer"
+              className="w-full rounded-xl border border-[#E6D3B1] bg-white p-3.5 text-left transition-colors hover:border-[#B85035] hover:bg-[#FAF2E1]/75 cursor-pointer"
             >
-              <p className="text-sm font-bold text-gray-900">{opt.title}</p>
+              <p className="text-sm font-bold text-[#2B1D17]">{opt.title}</p>
               <p className="mt-0.5 text-xs text-gray-600">{opt.subtitle}</p>
             </button>
           ))}

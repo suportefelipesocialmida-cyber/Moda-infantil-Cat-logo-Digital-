@@ -11,8 +11,8 @@ export function AfetoKidsLogo({ compact = false }: { compact?: boolean }) {
       alt="Presente Afeto Kids"
       className={
         compact
-          ? 'h-10 max-w-[195px] w-auto object-contain select-none'
-          : 'h-[50px] sm:h-[60px] w-auto object-contain select-none'
+          ? 'h-10 max-w-[185px] w-auto object-contain select-none drop-shadow-[0_1px_3px_rgba(92,32,16,0.28)]'
+          : 'h-[54px] sm:h-[68px] max-w-[238px] sm:max-w-[320px] w-auto object-contain select-none drop-shadow-[0_2px_4px_rgba(92,32,16,0.28)]'
       }
       draggable={false}
     />
@@ -35,7 +35,7 @@ export function ChristmasGarlandStrip() {
 }
 
 export function PromoBannerCarousel({ onOpenPromo }: { onOpenPromo?: () => void }) {
-  // Slide 0 = Video da loja (mostra primeiro, sempre a partir de 0:00), Slide 1 = Banner de Natal
+  // Slide 0 = Banner de Natal (imagem primeiro), Slide 1 = Vídeo da loja (sempre inicia de 0:00 ao aparecer)
   const [activeSlide, setActiveSlide] = useState<0 | 1>(0);
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -44,13 +44,13 @@ export function PromoBannerCarousel({ onOpenPromo }: { onOpenPromo?: () => void 
   const activeSlideRef = useRef<0 | 1>(activeSlide);
   activeSlideRef.current = activeSlide;
 
-  // Guarantee the store video always starts from 0:00 (storefront facade) when Slide 0 is visible,
-  // and rewinds cleanly to 0:00 when hidden on Slide 1.
+  // Guarantee the store video always starts from 0:00 (storefront facade) when Slide 1 is visible,
+  // and stays paused/rewound at 0:00 while Slide 0 (image) is displayed.
   useEffect(() => {
     const videoEl = videoRef.current;
     if (!videoEl) return;
 
-    if (activeSlide === 0) {
+    if (activeSlide === 1) {
       try {
         videoEl.currentTime = 0;
       } catch {
@@ -67,7 +67,7 @@ export function PromoBannerCarousel({ onOpenPromo }: { onOpenPromo?: () => void 
       return;
     }
 
-    // Slide 1 (promo image) is active: pause & rewind cleanly to 0:00 after slide-out transition
+    // Slide 0 (promo image) is active: pause & rewind cleanly to 0:00 after slide-out transition
     const rewindTimer = window.setTimeout(() => {
       videoEl.pause();
       try {
@@ -80,9 +80,9 @@ export function PromoBannerCarousel({ onOpenPromo }: { onOpenPromo?: () => void 
     return () => window.clearTimeout(rewindTimer);
   }, [activeSlide]);
 
-  // Auto-advance horizontally: 9.5s on video first, then 5s on promo image, looping continuously
+  // Auto-advance horizontally: 5s on promo image first, then 9.5s on video, looping continuously
   useEffect(() => {
-    const delayMs = activeSlide === 0 ? 9500 : 5000;
+    const delayMs = activeSlide === 0 ? 5000 : 9500;
     const timer = window.setTimeout(() => {
       setActiveSlide((prev) => (prev === 0 ? 1 : 0));
     }, delayMs);
@@ -95,7 +95,7 @@ export function PromoBannerCarousel({ onOpenPromo }: { onOpenPromo?: () => void 
     const nextMuted = !isMuted;
     if (videoEl) {
       videoEl.muted = nextMuted;
-      if (videoEl.paused) {
+      if (videoEl.paused && activeSlideRef.current === 1) {
         videoEl.play().catch(() => {});
       }
     }
@@ -125,7 +125,7 @@ export function PromoBannerCarousel({ onOpenPromo }: { onOpenPromo?: () => void 
       aria-label="Destaques da Presente Afeto Kids"
     >
       <div
-        className="group relative w-full aspect-[692/323] overflow-hidden rounded-2xl shadow-sm bg-[#E61573]/10"
+        className="group relative w-full aspect-[692/323] overflow-hidden rounded-2xl shadow-sm bg-white"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
@@ -134,19 +134,33 @@ export function PromoBannerCarousel({ onOpenPromo }: { onOpenPromo?: () => void 
           className="flex h-full w-full transition-transform duration-700 ease-in-out"
           style={{ transform: `translateX(-${activeSlide * 100}%)` }}
         >
-          {/* Slide 0: Auto-playing Store Video Banner (first, from 0:00 facade) */}
-          <div className="relative h-full w-full shrink-0 overflow-hidden bg-black/10">
+          {/* Slide 0: Christmas Promo Banner Image (displayed first) */}
+          <button
+            type="button"
+            onClick={onOpenPromo}
+            className="relative h-full w-full shrink-0 overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#B85035]"
+            aria-label="Promoção de Natal 50% OFF — Presentes especiais para o seu pequeno"
+          >
+            <img
+              src="/assets/brand/promo-natal-50off.png"
+              alt="Promoção de Natal 50% OFF — Presentes especiais para o seu pequeno"
+              className="h-full w-full object-cover block"
+              draggable={false}
+            />
+          </button>
+
+          {/* Slide 1: Auto-playing Store Video Banner (starts from 0:00 facade when active) */}
+          <div className="relative h-full w-full shrink-0 overflow-hidden bg-white">
             <video
               ref={videoRef}
               src={STORE_INAUGURATION_VIDEO_SRC}
-              autoPlay
               muted={isMuted}
               loop
               playsInline
               preload="auto"
               onLoadedData={(e) => {
                 const videoEl = e.currentTarget;
-                if (activeSlideRef.current === 0) {
+                if (activeSlideRef.current === 1) {
                   if (videoEl.paused) {
                     try {
                       videoEl.currentTime = 0;
@@ -178,21 +192,6 @@ export function PromoBannerCarousel({ onOpenPromo }: { onOpenPromo?: () => void 
               {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
             </button>
           </div>
-
-          {/* Slide 1: Christmas Promo Banner */}
-          <button
-            type="button"
-            onClick={onOpenPromo}
-            className="relative h-full w-full shrink-0 overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-pink-600"
-            aria-label="Promoção de Natal 50% OFF — Presentes especiais para o seu pequeno"
-          >
-            <img
-              src="/assets/brand/promo-natal-50off.png"
-              alt="Promoção de Natal 50% OFF — Presentes especiais para o seu pequeno"
-              className="h-full w-full object-cover block"
-              draggable={false}
-            />
-          </button>
         </div>
 
         {/* Subtle left/right slide buttons */}
@@ -225,12 +224,12 @@ export function PromoBannerCarousel({ onOpenPromo }: { onOpenPromo?: () => void 
             key={idx}
             type="button"
             onClick={() => setActiveSlide(idx as 0 | 1)}
-            aria-label={idx === 0 ? 'Ver banner em vídeo' : 'Ver banner de Natal'}
+            aria-label={idx === 0 ? 'Ver banner de Natal' : 'Ver banner em vídeo'}
             aria-current={activeSlide === idx ? 'true' : undefined}
             className={`h-1.5 rounded-full transition-all cursor-pointer ${
               activeSlide === idx
-                ? 'w-5 bg-[#E61573]'
-                : 'w-1.5 bg-[#E61573]/25 hover:bg-[#E61573]/50'
+                ? 'w-5 bg-[#B85035]'
+                : 'w-1.5 bg-[#D27556]/35 hover:bg-[#B85035]/60'
             }`}
           />
         ))}

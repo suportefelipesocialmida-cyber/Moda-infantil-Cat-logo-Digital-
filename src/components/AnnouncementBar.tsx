@@ -33,7 +33,7 @@ export function AnnouncementBar() {
 
   return (
     <div
-      className="relative bg-[#AD2621] text-white px-2 py-2 text-xs sm:text-sm font-semibold select-none overflow-hidden"
+      className="relative bg-[#963B24] text-[#FFF8EE] px-2 py-2 text-xs sm:text-sm font-semibold select-none overflow-hidden"
       role="region"
       aria-label="Avisos promocionais"
     >

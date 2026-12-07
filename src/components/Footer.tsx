@@ -11,15 +11,15 @@ export function Footer() {
   );
 
   return (
-    <footer className="mt-8 bg-white">
-      {/* Top dark charcoal CTA bar matching the video */}
-      <div className="bg-[#22282F] text-white">
+    <footer className="mt-8 bg-[#FAF2E1]/55 border-t border-[#E6D3B1]">
+      {/* Top warm espresso-terracotta CTA bar matching logo warmth */}
+      <div className="bg-[#4A251B] text-[#FFF8EE]">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 py-4">
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-medium text-white hover:text-emerald-300 transition-colors"
+            className="text-sm font-medium text-[#FFF8EE] hover:text-[#F3E5C8] transition-colors"
           >
             Fale com uma vendedora
           </a>
@@ -28,7 +28,7 @@ export function Footer() {
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Institutional Accordion */}
-        <div className="border-b border-gray-200">
+        <div className="border-b border-[#E6D3B1]">
           <button
             type="button"
             aria-expanded={institutionalOpen}
@@ -67,7 +67,7 @@ export function Footer() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline underline-offset-2 text-gray-800 hover:text-[#0B533C]"
+                className="underline underline-offset-2 text-gray-800 hover:text-[#B85035]"
               >
                 WhatsApp das vendedoras
               </a>
@@ -76,7 +76,7 @@ export function Footer() {
               Telefone:{' '}
               <a
                 href={`tel:+${STORE_INFO.whatsappNumber}`}
-                className="underline underline-offset-2 text-gray-800 hover:text-[#0B533C] tabular-nums"
+                className="underline underline-offset-2 text-gray-800 hover:text-[#B85035] tabular-nums"
               >
                 {STORE_INFO.phoneDisplay}
               </a>
@@ -106,7 +106,7 @@ export function Footer() {
                 href={STORE_INFO.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline underline-offset-2 text-gray-800 hover:text-[#0B533C]"
+                className="underline underline-offset-2 text-gray-800 hover:text-[#B85035]"
               >
                 Instagram {STORE_INFO.instagramHandle}
               </a>
@@ -119,7 +119,7 @@ export function Footer() {
           {PAYMENT_METHODS.map((method) => (
             <span
               key={method}
-              className="rounded border border-gray-300 bg-white px-2.5 py-1 text-xs font-medium text-gray-700"
+              className="rounded border border-[#E6D3B1] bg-white px-2.5 py-1 text-xs font-medium text-[#4A251B]"
             >
               {method}
             </span>
@@ -127,7 +127,7 @@ export function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="border-t border-gray-200 py-5 text-center text-xs text-gray-500">
+        <div className="border-t border-[#E6D3B1] py-5 text-center text-xs text-[#725144]">
           © 2026 Presente Afeto Kids
         </div>
       </div>

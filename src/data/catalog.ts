@@ -2,8 +2,8 @@ import type { CategoryId, Product } from '../types/catalog';
 
 export const STORE_INFO = {
   name: 'Presente Afeto Kids',
-  whatsappNumber: '5562993059765',
-  phoneDisplay: '(62) 99305-9765',
+  whatsappNumber: '556295575335',
+  phoneDisplay: '(62) 9557-5335',
   address: 'Av. Independência, nº SN, Qd. 39, Lt. 18, Sl. 02 - Independência',
   cityState: 'Aparecida de Goiânia - GO',
   instagramHandle: '@presenteafetokids',

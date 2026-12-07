@@ -40,7 +40,7 @@ export function NavDrawer({
         className="flex h-full w-72 max-w-[85vw] flex-col bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between bg-[#E61573] px-4 py-3">
+        <div className="flex items-center justify-between bg-brand-woven px-4 py-3 border-b border-[#913A22]/25">
           <AfetoKidsLogo compact />
           <div className="flex items-center gap-1">
             <button
@@ -51,7 +51,7 @@ export function NavDrawer({
               }}
               aria-label="Painel do lojista"
               title="Gerenciar catálogo"
-              className="flex h-8 w-8 items-center justify-center rounded-full text-white/90 hover:bg-white/15 hover:text-white cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-full text-[#FFF8EE]/90 hover:bg-white/15 hover:text-white cursor-pointer"
             >
               <Pencil className="h-4 w-4" />
             </button>
@@ -59,7 +59,7 @@ export function NavDrawer({
               type="button"
               onClick={onClose}
               aria-label="Fechar menu"
-              className="flex h-8 w-8 items-center justify-center rounded-full text-white hover:bg-white/15 cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-full text-[#FFF8EE] hover:bg-white/15 cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
@@ -82,8 +82,8 @@ export function NavDrawer({
                 }}
                 className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#0B533C]/10 font-bold text-[#0B533C]'
-                    : 'text-gray-700 hover:bg-gray-100'
+                    ? 'bg-[#F3E5C8] font-bold text-[#7D311D]'
+                    : 'text-[#4A251B] hover:bg-[#FAF2E1]'
                 }`}
               >
                 <span>{category.label}</span>
@@ -128,11 +128,11 @@ export function NavDrawer({
           </button>
         </nav>
 
-        <div className="border-t border-gray-200 bg-gray-50 p-4 text-xs text-gray-600 space-y-1">
+        <div className="border-t border-[#E6D3B1] bg-[#FAF2E1]/80 p-4 text-xs text-[#52372C] space-y-1">
           <div className="flex items-start gap-2">
-            <MapPin className="h-4 w-4 shrink-0 text-[#E61573] mt-0.5" />
+            <MapPin className="h-4 w-4 shrink-0 text-[#B85035] mt-0.5" />
             <div>
-              <p className="font-semibold text-gray-900">Loja física</p>
+              <p className="font-semibold text-[#2B1D17]">Loja física</p>
               <p>{STORE_INFO.address}</p>
               <p>{STORE_INFO.cityState}</p>
             </div>
