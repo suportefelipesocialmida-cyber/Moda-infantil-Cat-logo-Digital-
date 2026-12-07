@@ -1,0 +1,98 @@
+import React from 'react';
+import { Gift, X } from 'lucide-react';
+import type { CategoryId, GiftOccasionId } from '../types/catalog';
+
+interface GiftFinderModalProps {
+  open: boolean;
+  onClose: () => void;
+  onSelectGiftOption: (category: CategoryId, giftTag: GiftOccasionId) => void;
+}
+
+const GIFT_OPTIONS: {
+  title: string;
+  subtitle: string;
+  category: CategoryId;
+  giftTag: GiftOccasionId;
+}[] = [
+  {
+    title: 'Chegada do bebê e maternidade',
+    subtitle: 'Kits completos de 6 peças com manta, macacão, luva e sapatinho',
+    category: 'kits',
+    giftTag: 'maternidade',
+  },
+  {
+    title: 'Roupinhas confortáveis para o dia a dia',
+    subtitle: 'Bodies canelados 100% algodão, combos, shortinhos e conjuntos',
+    category: 'roupas',
+    giftTag: 'dia-a-dia',
+  },
+  {
+    title: 'Enxoval e hora do banho',
+    subtitle: 'Toalhas com capuz, fraldas de tecido premium e babadores bandana',
+    category: 'enxoval',
+    giftTag: 'banho',
+  },
+  {
+    title: 'Ver todo o catálogo Presente Afeto Kids',
+    subtitle: 'Enxoval, infantil, baby e juvenil com carinho e qualidade',
+    category: 'todos',
+    giftTag: 'all',
+  },
+];
+
+export function GiftFinderModal({
+  open,
+  onClose,
+  onSelectGiftOption,
+}: GiftFinderModalProps) {
+  if (!open) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="gift-finder-title"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-md rounded-2xl bg-white shadow-2xl overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between border-b border-gray-200 px-5 py-4">
+          <div className="flex items-center gap-2">
+            <Gift className="h-5 w-5 text-[#E61573]" />
+            <h2 id="gift-finder-title" className="text-base font-bold text-gray-900">
+              Encontre o presente perfeito
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Fechar filtro de presentes"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100 cursor-pointer"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <div className="p-4 space-y-2.5">
+          {GIFT_OPTIONS.map((opt) => (
+            <button
+              key={opt.title}
+              type="button"
+              onClick={() => {
+                onSelectGiftOption(opt.category, opt.giftTag);
+                onClose();
+              }}
+              className="w-full rounded-xl border border-gray-200 bg-white p-3.5 text-left transition-colors hover:border-[#E61573] hover:bg-[#E61573]/5 cursor-pointer"
+            >
+              <p className="text-sm font-bold text-gray-900">{opt.title}</p>
+              <p className="mt-0.5 text-xs text-gray-600">{opt.subtitle}</p>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

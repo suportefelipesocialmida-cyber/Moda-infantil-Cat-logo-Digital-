@@ -1,0 +1,240 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Volume2, VolumeX } from 'lucide-react';
+
+const STORE_INAUGURATION_VIDEO_SRC =
+  '/assets/aistudio/__Um_sonho_realizado_com_muito_amor___Nossa_inaugura__o_foi_simplesmente_inesquec_vel____Cada_sorriso__cada_abra_o__cada_visita..._tudo_fez_esse_di__d2b49c24.mp4';
+
+export function AfetoKidsLogo({ compact = false }: { compact?: boolean }) {
+  return (
+    <img
+      src="/assets/brand/afeto-kids-logo.png"
+      alt="Presente Afeto Kids"
+      className={
+        compact
+          ? 'h-10 max-w-[195px] w-auto object-contain select-none'
+          : 'h-[50px] sm:h-[60px] w-auto object-contain select-none'
+      }
+      draggable={false}
+    />
+  );
+}
+
+export function ChristmasGarlandStrip() {
+  return (
+    <div
+      className="w-full h-7 sm:h-8 bg-white select-none pointer-events-none"
+      style={{
+        backgroundImage: "url('/assets/brand/garland-natal.png')",
+        backgroundRepeat: 'repeat-x',
+        backgroundPosition: 'top center',
+        backgroundSize: 'auto 100%',
+      }}
+      aria-hidden="true"
+    />
+  );
+}
+
+export function PromoBannerCarousel({ onOpenPromo }: { onOpenPromo?: () => void }) {
+  // Slide 0 = Video da loja (mostra primeiro, sempre a partir de 0:00), Slide 1 = Banner de Natal
+  const [activeSlide, setActiveSlide] = useState<0 | 1>(0);
+  const [isMuted, setIsMuted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const touchStartXRef = useRef<number | null>(null);
+
+  const activeSlideRef = useRef<0 | 1>(activeSlide);
+  activeSlideRef.current = activeSlide;
+
+  // Guarantee the store video always starts from 0:00 (storefront facade) when Slide 0 is visible,
+  // and rewinds cleanly to 0:00 when hidden on Slide 1.
+  useEffect(() => {
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+
+    if (activeSlide === 0) {
+      try {
+        videoEl.currentTime = 0;
+      } catch {
+        // Ignore if metadata is still loading; onLoadedData handles initial play
+      }
+      const playPromise = videoEl.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          videoEl.muted = true;
+          setIsMuted(true);
+          videoEl.play().catch(() => {});
+        });
+      }
+      return;
+    }
+
+    // Slide 1 (promo image) is active: pause & rewind cleanly to 0:00 after slide-out transition
+    const rewindTimer = window.setTimeout(() => {
+      videoEl.pause();
+      try {
+        videoEl.currentTime = 0;
+      } catch {
+        // Ignore if metadata not loaded yet
+      }
+    }, 750);
+
+    return () => window.clearTimeout(rewindTimer);
+  }, [activeSlide]);
+
+  // Auto-advance horizontally: 9.5s on video first, then 5s on promo image, looping continuously
+  useEffect(() => {
+    const delayMs = activeSlide === 0 ? 9500 : 5000;
+    const timer = window.setTimeout(() => {
+      setActiveSlide((prev) => (prev === 0 ? 1 : 0));
+    }, delayMs);
+    return () => window.clearTimeout(timer);
+  }, [activeSlide]);
+
+  const toggleAudio = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    const videoEl = videoRef.current;
+    const nextMuted = !isMuted;
+    if (videoEl) {
+      videoEl.muted = nextMuted;
+      if (videoEl.paused) {
+        videoEl.play().catch(() => {});
+      }
+    }
+    setIsMuted(nextMuted);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    touchStartXRef.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    const startX = touchStartXRef.current;
+    const endX = e.changedTouches[0]?.clientX;
+    touchStartXRef.current = null;
+    if (startX === null || endX === undefined) return;
+    const delta = startX - endX;
+    if (Math.abs(delta) > 40) {
+      setActiveSlide((prev) => (prev === 0 ? 1 : 0));
+    }
+  };
+
+  return (
+    <div
+      className="w-full space-y-2 select-none"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Destaques da Presente Afeto Kids"
+    >
+      <div
+        className="group relative w-full aspect-[692/323] overflow-hidden rounded-2xl shadow-sm bg-[#E61573]/10"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
+        {/* Horizontal sliding track */}
+        <div
+          className="flex h-full w-full transition-transform duration-700 ease-in-out"
+          style={{ transform: `translateX(-${activeSlide * 100}%)` }}
+        >
+          {/* Slide 0: Auto-playing Store Video Banner (first, from 0:00 facade) */}
+          <div className="relative h-full w-full shrink-0 overflow-hidden bg-black/10">
+            <video
+              ref={videoRef}
+              src={STORE_INAUGURATION_VIDEO_SRC}
+              autoPlay
+              muted={isMuted}
+              loop
+              playsInline
+              preload="auto"
+              onLoadedData={(e) => {
+                const videoEl = e.currentTarget;
+                if (activeSlideRef.current === 0) {
+                  if (videoEl.paused) {
+                    try {
+                      videoEl.currentTime = 0;
+                    } catch {
+                      // Ignore seek error while loading
+                    }
+                    videoEl.play().catch(() => {});
+                  }
+                } else {
+                  videoEl.pause();
+                  try {
+                    videoEl.currentTime = 0;
+                  } catch {
+                    // Ignore seek error while loading
+                  }
+                }
+              }}
+              aria-label="Vídeo da loja Presente Afeto Kids"
+              className="h-full w-full object-cover object-[50%_38%] block"
+            />
+
+            <button
+              type="button"
+              onClick={toggleAudio}
+              aria-label={isMuted ? 'Ativar som do vídeo' : 'Silenciar vídeo'}
+              title={isMuted ? 'Ativar som' : 'Silenciar'}
+              className="absolute bottom-2.5 right-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-xs transition-colors hover:bg-black/70 cursor-pointer"
+            >
+              {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+            </button>
+          </div>
+
+          {/* Slide 1: Christmas Promo Banner */}
+          <button
+            type="button"
+            onClick={onOpenPromo}
+            className="relative h-full w-full shrink-0 overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-pink-600"
+            aria-label="Promoção de Natal 50% OFF — Presentes especiais para o seu pequeno"
+          >
+            <img
+              src="/assets/brand/promo-natal-50off.png"
+              alt="Promoção de Natal 50% OFF — Presentes especiais para o seu pequeno"
+              className="h-full w-full object-cover block"
+              draggable={false}
+            />
+          </button>
+        </div>
+
+        {/* Subtle left/right slide buttons */}
+        <button
+          type="button"
+          onClick={() => setActiveSlide((prev) => (prev === 0 ? 1 : 0))}
+          aria-label="Banner anterior"
+          className="absolute left-1.5 top-1/2 -translate-y-1/2 z-10 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-black/20 text-white opacity-55 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity hover:bg-black/45 cursor-pointer"
+        >
+          <ChevronLeft className="h-4 w-4" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveSlide((prev) => (prev === 0 ? 1 : 0))}
+          aria-label="Próximo banner"
+          className="absolute right-1.5 top-1/2 -translate-y-1/2 z-10 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-black/20 text-white opacity-55 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity hover:bg-black/45 cursor-pointer"
+        >
+          <ChevronRight className="h-4 w-4" />
+        </button>
+      </div>
+
+      {/* Pagination indicator cleanly below banner */}
+      <div
+        className="flex items-center justify-center gap-1.5"
+        aria-label="Selecionar banner"
+      >
+        {[0, 1].map((idx) => (
+          <button
+            key={idx}
+            type="button"
+            onClick={() => setActiveSlide(idx as 0 | 1)}
+            aria-label={idx === 0 ? 'Ver banner em vídeo' : 'Ver banner de Natal'}
+            aria-current={activeSlide === idx ? 'true' : undefined}
+            className={`h-1.5 rounded-full transition-all cursor-pointer ${
+              activeSlide === idx
+                ? 'w-5 bg-[#E61573]'
+                : 'w-1.5 bg-[#E61573]/25 hover:bg-[#E61573]/50'
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Catatau Baby",
+  "description": "Enxoval para bebês, kits de maternidade, roupas e banho diretamente da fábrica em Goiânia - GO.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
