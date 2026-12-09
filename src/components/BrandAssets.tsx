@@ -130,6 +130,23 @@ export function PromoBannerCarousel({ onOpenPromo }: { onOpenPromo?: () => void 
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
+        {/* Diagonal Top-Right Corner Ribbon: PROMOÇÃO 50% OFF */}
+        <div className="pointer-events-none absolute top-0 right-0 z-20 h-[112px] w-[112px] sm:h-[128px] sm:w-[128px] overflow-hidden">
+          <button
+            type="button"
+            onClick={onOpenPromo}
+            aria-label="Promoção 50% OFF — Ver presentes em destaque"
+            className="pointer-events-auto absolute top-[28px] -right-[38px] sm:top-[32px] sm:-right-[42px] flex h-[28px] w-[160px] sm:h-[32px] sm:w-[180px] rotate-45 flex-col items-center justify-center border-y border-[#FDE68A]/80 bg-gradient-to-r from-[#C81E32] via-[#E11D48] to-[#B91C1C] shadow-[0_3px_10px_rgba(0,0,0,0.28)] transition-brightness hover:brightness-110 cursor-pointer"
+          >
+            <span className="text-[7px] sm:text-[8px] font-extrabold uppercase tracking-[0.14em] text-[#FEF08A] leading-none">
+              Promoção
+            </span>
+            <span className="text-[10.5px] sm:text-xs font-black uppercase tracking-tight text-white leading-tight drop-shadow-[0_1px_1px_rgba(0,0,0,0.3)]">
+              50% OFF
+            </span>
+          </button>
+        </div>
+
         {/* Horizontal sliding track */}
         <div
           className="flex h-full w-full transition-transform duration-700 ease-in-out"

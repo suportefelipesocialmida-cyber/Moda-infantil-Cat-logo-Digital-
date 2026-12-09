@@ -403,17 +403,13 @@ export default function App() {
                             type="button"
                             aria-expanded={isBestExpanded}
                             onClick={() => toggleSectionExpanded('bestSellers')}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-[#E6D3B1] bg-[#FAF2E1]/50 px-5 py-1.5 text-xs font-semibold text-[#4A251B] transition-colors hover:border-[#B85035] hover:bg-[#FAF2E1] hover:text-[#B85035] cursor-pointer"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 text-sm font-bold text-[#B85035] underline decoration-[#B85035]/65 decoration-2 underline-offset-4 transition-all hover:text-[#8E3922] hover:decoration-[#8E3922] active:scale-95 cursor-pointer"
                           >
-                            <span>
-                              {isBestExpanded
-                                ? 'Ver menos'
-                                : `Ver mais (${bestSellers.length} produtos)`}
-                            </span>
+                            <span>{isBestExpanded ? 'Ver menos' : 'Ver mais'}</span>
                             {isBestExpanded ? (
-                              <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                              <ChevronUp className="h-4 w-4" aria-hidden="true" />
                             ) : (
-                              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                              <ChevronDown className="h-4 w-4" aria-hidden="true" />
                             )}
                           </button>
                         </div>
@@ -515,13 +511,9 @@ export default function App() {
                           type="button"
                           aria-expanded={isExpanded}
                           onClick={() => toggleSectionExpanded(section.key)}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-[#E6D3B1] bg-[#FAF2E1]/50 px-5 py-2 text-xs sm:text-sm font-semibold text-[#4A251B] transition-colors hover:border-[#B85035] hover:bg-[#FAF2E1] hover:text-[#B85035] cursor-pointer"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 text-sm font-bold text-[#B85035] underline decoration-[#B85035]/65 decoration-2 underline-offset-4 transition-all hover:text-[#8E3922] hover:decoration-[#8E3922] active:scale-95 cursor-pointer"
                         >
-                          <span>
-                            {isExpanded
-                              ? `Ver menos de ${section.title}`
-                              : `Ver mais (${section.items.length} produtos)`}
-                          </span>
+                          <span>{isExpanded ? 'Ver menos' : 'Ver mais'}</span>
                           {isExpanded ? (
                             <ChevronUp className="h-4 w-4" aria-hidden="true" />
                           ) : (
