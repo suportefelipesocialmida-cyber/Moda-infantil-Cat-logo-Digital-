@@ -24,12 +24,12 @@ export function Header({
   return (
     <>
       <header className="sticky top-0 z-30 bg-brand-woven shadow-sm border-b border-[#913A22]/25">
-        <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:px-6">
+        <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-1 sm:py-1.5 sm:px-6">
           <button
             type="button"
             onClick={onOpenNav}
             aria-label="Abrir menu de navegação"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#FFF8EE] hover:bg-white/15 transition-colors cursor-pointer"
+            className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg text-[#FFF8EE] hover:bg-white/15 transition-colors cursor-pointer"
           >
             {/* Clean 2-bar menu icon */}
             <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
@@ -51,7 +51,7 @@ export function Header({
             type="button"
             onClick={onOpenCart}
             aria-label={`Abrir sacola (${cartCount} ${cartCount === 1 ? 'item' : 'itens'})`}
-            className="relative flex h-10 w-10 items-center justify-center rounded-lg text-[#FFF8EE] hover:bg-white/15 transition-colors cursor-pointer"
+            className="relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg text-[#FFF8EE] hover:bg-white/15 transition-colors cursor-pointer"
           >
             <ShoppingBag className="h-6 w-6" />
             {cartCount > 0 && (
@@ -76,7 +76,7 @@ export function Header({
                 key={category.id}
                 type="button"
                 onClick={() => onSelectCategory(category.id)}
-                className={`relative whitespace-nowrap shrink-0 py-3 text-sm transition-colors cursor-pointer ${
+                className={`relative whitespace-nowrap shrink-0 py-2 sm:py-2.5 text-[13px] sm:text-sm transition-colors cursor-pointer ${
                   isActive
                     ? 'font-bold text-[#4A251B]'
                     : 'font-medium text-[#725144] hover:text-[#4A251B]'

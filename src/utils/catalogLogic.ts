@@ -56,6 +56,32 @@ export function filterProducts(
   });
 }
 
+export function getCategoryPreview<T>(
+  items: T[],
+  expanded: boolean,
+  previewLimit = 4,
+): {
+  visibleItems: T[];
+  hasMoreDesktop: boolean;
+  hasMoreMobile: boolean;
+  totalCount: number;
+} {
+  if (expanded) {
+    return {
+      visibleItems: items,
+      hasMoreDesktop: items.length > previewLimit,
+      hasMoreMobile: items.length > 2,
+      totalCount: items.length,
+    };
+  }
+  return {
+    visibleItems: items.slice(0, previewLimit),
+    hasMoreDesktop: items.length > previewLimit,
+    hasMoreMobile: items.length > 2,
+    totalCount: items.length,
+  };
+}
+
 export function resolveProductImage(
   product: Product,
   colorName?: string,

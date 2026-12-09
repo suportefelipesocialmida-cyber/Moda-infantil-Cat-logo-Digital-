@@ -33,7 +33,7 @@ export function AnnouncementBar() {
 
   return (
     <div
-      className="relative bg-[#963B24] text-[#FFF8EE] px-2 py-2 text-xs sm:text-sm font-semibold select-none overflow-hidden"
+      className="relative bg-[#963B24] text-[#FFF8EE] px-2 py-1 sm:py-1.5 text-xs sm:text-sm font-semibold select-none overflow-hidden"
       role="region"
       aria-label="Avisos promocionais"
     >
@@ -53,7 +53,7 @@ export function AnnouncementBar() {
           type="button"
           onClick={prev}
           aria-label="Aviso anterior"
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white/90 hover:bg-white/15 transition-colors cursor-pointer"
+          className="flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full text-white/90 hover:bg-white/15 transition-colors cursor-pointer"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
@@ -64,7 +64,7 @@ export function AnnouncementBar() {
           type="button"
           onClick={next}
           aria-label="Próximo aviso"
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white/90 hover:bg-white/15 transition-colors cursor-pointer"
+          className="flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-full text-white/90 hover:bg-white/15 transition-colors cursor-pointer"
         >
           <ChevronRight className="h-4 w-4" />
         </button>

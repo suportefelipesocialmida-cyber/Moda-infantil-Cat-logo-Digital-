@@ -12,6 +12,7 @@ import {
   formatBrl,
   formatOrderWhatsAppMessage,
   getCartTotals,
+  getCategoryPreview,
   makeCartItemKey,
   maskCep,
   resolveProductImage,
@@ -212,3 +213,22 @@ test('catalog CRUD helpers add, edit, and remove products cleanly', () => {
   const afterRemove = removeCatalogProduct(afterEdit, createdId);
   assert.equal(afterRemove.length, PRODUCTS.length);
 });
+
+test('getCategoryPreview limits items when collapsed and returns full list when expanded', () => {
+  const sample = [1, 2, 3, 4, 5, 6];
+  const collapsed = getCategoryPreview(sample, false, 4);
+  assert.deepEqual(collapsed.visibleItems, [1, 2, 3, 4]);
+  assert.equal(collapsed.hasMoreDesktop, true);
+  assert.equal(collapsed.hasMoreMobile, true);
+  assert.equal(collapsed.totalCount, 6);
+
+  const expanded = getCategoryPreview(sample, true, 4);
+  assert.deepEqual(expanded.visibleItems, [1, 2, 3, 4, 5, 6]);
+  assert.equal(expanded.hasMoreDesktop, true);
+
+  const shortList = getCategoryPreview([1, 2, 3], false, 4);
+  assert.deepEqual(shortList.visibleItems, [1, 2, 3]);
+  assert.equal(shortList.hasMoreDesktop, false);
+  assert.equal(shortList.hasMoreMobile, true);
+});
+

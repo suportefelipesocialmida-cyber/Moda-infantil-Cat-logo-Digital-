@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Volume2, VolumeX } from 'lucide-react';
 
 const STORE_INAUGURATION_VIDEO_SRC =
   '/assets/aistudio/__Um_sonho_realizado_com_muito_amor___Nossa_inaugura__o_foi_simplesmente_inesquec_vel____Cada_sorriso__cada_abra_o__cada_visita..._tudo_fez_esse_di__d2b49c24.mp4';
+const VIDEO_FACADE_START_TIME = 0.35;
 
 export function AfetoKidsLogo({ compact = false }: { compact?: boolean }) {
   return (
@@ -12,7 +13,7 @@ export function AfetoKidsLogo({ compact = false }: { compact?: boolean }) {
       className={
         compact
           ? 'h-10 max-w-[185px] w-auto object-contain select-none drop-shadow-[0_1px_3px_rgba(92,32,16,0.28)]'
-          : 'h-[54px] sm:h-[68px] max-w-[238px] sm:max-w-[320px] w-auto object-contain select-none drop-shadow-[0_2px_4px_rgba(92,32,16,0.28)]'
+          : 'h-[44px] sm:h-[62px] max-w-[215px] sm:max-w-[310px] w-auto object-contain select-none drop-shadow-[0_2px_4px_rgba(92,32,16,0.28)]'
       }
       draggable={false}
     />
@@ -22,7 +23,7 @@ export function AfetoKidsLogo({ compact = false }: { compact?: boolean }) {
 export function ChristmasGarlandStrip() {
   return (
     <div
-      className="w-full h-7 sm:h-8 bg-white select-none pointer-events-none"
+      className="w-full h-4 sm:h-6 bg-white select-none pointer-events-none"
       style={{
         backgroundImage: "url('/assets/brand/garland-natal.png')",
         backgroundRepeat: 'repeat-x',
@@ -35,7 +36,7 @@ export function ChristmasGarlandStrip() {
 }
 
 export function PromoBannerCarousel({ onOpenPromo }: { onOpenPromo?: () => void }) {
-  // Slide 0 = Banner de Natal (imagem primeiro), Slide 1 = Vídeo da loja (sempre inicia de 0:00 ao aparecer)
+  // Slide 0 = Banner de Natal (imagem primeiro), Slide 1 = Vídeo da loja (sempre inicia da fachada sem tela preta)
   const [activeSlide, setActiveSlide] = useState<0 | 1>(0);
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -44,15 +45,15 @@ export function PromoBannerCarousel({ onOpenPromo }: { onOpenPromo?: () => void 
   const activeSlideRef = useRef<0 | 1>(activeSlide);
   activeSlideRef.current = activeSlide;
 
-  // Guarantee the store video always starts from 0:00 (storefront facade) when Slide 1 is visible,
-  // and stays paused/rewound at 0:00 while Slide 0 (image) is displayed.
+  // Guarantee the store video always starts bright at the storefront facade (0.35s, past fade-in)
+  // when Slide 1 is visible, and stays paused/rewound when Slide 0 (image) is displayed.
   useEffect(() => {
     const videoEl = videoRef.current;
     if (!videoEl) return;
 
     if (activeSlide === 1) {
       try {
-        videoEl.currentTime = 0;
+        videoEl.currentTime = VIDEO_FACADE_START_TIME;
       } catch {
         // Ignore if metadata is still loading; onLoadedData handles initial play
       }
@@ -67,11 +68,11 @@ export function PromoBannerCarousel({ onOpenPromo }: { onOpenPromo?: () => void 
       return;
     }
 
-    // Slide 0 (promo image) is active: pause & rewind cleanly to 0:00 after slide-out transition
+    // Slide 0 (promo image) is active: pause & rewind cleanly to facade start after slide-out transition
     const rewindTimer = window.setTimeout(() => {
       videoEl.pause();
       try {
-        videoEl.currentTime = 0;
+        videoEl.currentTime = VIDEO_FACADE_START_TIME;
       } catch {
         // Ignore if metadata not loaded yet
       }
@@ -119,7 +120,7 @@ export function PromoBannerCarousel({ onOpenPromo }: { onOpenPromo?: () => void 
 
   return (
     <div
-      className="w-full space-y-2 select-none"
+      className="w-full space-y-1 sm:space-y-1.5 select-none"
       role="region"
       aria-roledescription="carousel"
       aria-label="Destaques da Presente Afeto Kids"
@@ -149,11 +150,12 @@ export function PromoBannerCarousel({ onOpenPromo }: { onOpenPromo?: () => void 
             />
           </button>
 
-          {/* Slide 1: Auto-playing Store Video Banner (starts from 0:00 facade when active) */}
+          {/* Slide 1: Auto-playing Store Video Banner (bright facade poster + starts at 0.35s) */}
           <div className="relative h-full w-full shrink-0 overflow-hidden bg-white">
             <video
               ref={videoRef}
               src={STORE_INAUGURATION_VIDEO_SRC}
+              poster="/assets/brand/video-facade-poster.jpg"
               muted={isMuted}
               loop
               playsInline
@@ -163,7 +165,7 @@ export function PromoBannerCarousel({ onOpenPromo }: { onOpenPromo?: () => void 
                 if (activeSlideRef.current === 1) {
                   if (videoEl.paused) {
                     try {
-                      videoEl.currentTime = 0;
+                      videoEl.currentTime = VIDEO_FACADE_START_TIME;
                     } catch {
                       // Ignore seek error while loading
                     }
@@ -172,7 +174,7 @@ export function PromoBannerCarousel({ onOpenPromo }: { onOpenPromo?: () => void 
                 } else {
                   videoEl.pause();
                   try {
-                    videoEl.currentTime = 0;
+                    videoEl.currentTime = VIDEO_FACADE_START_TIME;
                   } catch {
                     // Ignore seek error while loading
                   }

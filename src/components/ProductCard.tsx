@@ -8,6 +8,7 @@ interface ProductCardProps {
   onOpenDetails: (product: Product, selectedColorName?: string) => void;
   onQuickAdd: (product: Product, selectedColorName: string) => void;
   compactWidth?: boolean;
+  className?: string;
 }
 
 export function ProductCard({
@@ -15,6 +16,7 @@ export function ProductCard({
   onOpenDetails,
   onQuickAdd,
   compactWidth = false,
+  className = '',
 }: ProductCardProps) {
   const [selectedColorIndex, setSelectedColorIndex] = useState(0);
 
@@ -29,7 +31,7 @@ export function ProductCard({
     <article
       className={`flex flex-col rounded-xl border border-[#E6D3B1] bg-white overflow-hidden transition-all duration-200 hover:border-[#D27556]/65 hover:shadow-md ${
         compactWidth ? 'w-[184px] sm:w-[215px] shrink-0 lg:w-auto' : 'w-full'
-      }`}
+      } ${className}`}
     >
       {/* Product Image Box */}
       <div className="relative aspect-[4/4.3] w-full bg-white px-2 pt-2 pb-1">

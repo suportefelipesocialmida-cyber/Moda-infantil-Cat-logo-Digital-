@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { ArrowRight, Search, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronUp, Search, X } from 'lucide-react';
 import { AdminPanelModal } from './components/AdminPanelModal';
 import { AnnouncementBar } from './components/AnnouncementBar';
 import { PromoBannerCarousel } from './components/BrandAssets';
@@ -23,6 +23,7 @@ import {
   buildWhatsAppInquiryUrl,
   filterProducts,
   getCartTotals,
+  getCategoryPreview,
   makeCartItemKey,
   resolveProductImage,
 } from './utils/catalogLogic';
@@ -55,7 +56,15 @@ export default function App() {
   } | null>(null);
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({});
   const catalogTopRef = useRef<HTMLDivElement>(null);
+
+  const toggleSectionExpanded = (sectionKey: string) => {
+    setExpandedSections((prev) => ({
+      ...prev,
+      [sectionKey]: !prev[sectionKey],
+    }));
+  };
 
   const { totalCount } = useMemo(() => getCartTotals(cart), [cart]);
 
@@ -248,20 +257,45 @@ export default function App() {
       />
 
       <main className="flex-1">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 pt-5 pb-6 space-y-5">
-          {/* Auto-sliding Store Video (first) & Christmas Promo Banner Carousel */}
-          <div className="max-w-3xl mx-auto space-y-2">
+        <div className="mx-auto max-w-6xl px-3.5 sm:px-6 pt-1 sm:pt-2 pb-6 space-y-2 sm:space-y-3">
+          {/* Auto-sliding Christmas Promo Image (first) & Store Video Banner Carousel */}
+          <div className="max-w-3xl mx-auto space-y-1">
             <PromoBannerCarousel onOpenPromo={() => setGiftFinderOpen(true)} />
-            <p className="text-center text-[11px] sm:text-xs text-gray-500">
+            <p className="text-center text-[10px] sm:text-xs text-gray-500 leading-tight">
               Preços, cores e tamanhos sujeitos à confirmação pela loja.
             </p>
           </div>
 
-          {/* Search Input */}
-          <div className="max-w-2xl mx-auto">
+          {/* Store Intro Hero */}
+          <section className="text-center space-y-1 sm:space-y-1.5 max-w-xl mx-auto">
+            <p className="text-xs sm:text-sm text-[#52372C] leading-snug">
+              Enxoval • Infantil • Baby • Juvenil. Qualidade e carinho esperando por você.
+            </p>
+
+            <div className="inline-flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-medium text-[#4A251B]">
+              <span
+                className="h-2 w-2 rounded-full bg-[#16A34A]"
+                aria-hidden="true"
+              />
+              <span>Aberto agora</span>
+            </div>
+
+            <div>
+              <button
+                type="button"
+                onClick={() => setGiftFinderOpen(true)}
+                className="inline-flex items-center justify-center rounded-full bg-[#B85035] px-5 py-2 sm:px-6 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm ring-2 ring-[#F3E5C8] transition-colors hover:bg-[#9E4129] cursor-pointer"
+              >
+                Encontre o presente perfeito
+              </button>
+            </div>
+          </section>
+
+          {/* Search Input (below the CTA button) */}
+          <div className="max-w-3xl mx-auto">
             <div className="relative flex items-center">
               <Search
-                className="pointer-events-none absolute left-4 h-4 w-4 text-gray-400"
+                className="pointer-events-none absolute left-3.5 h-4 w-4 text-gray-400"
                 aria-hidden="true"
               />
               <input
@@ -270,7 +304,7 @@ export default function App() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Digite sua busca..."
                 aria-label="Buscar produtos"
-                className="w-full rounded-full border border-[#E6D3B1] bg-white py-3 pl-11 pr-10 text-sm text-gray-900 placeholder:text-gray-400 shadow-xs focus:border-[#B85035] focus:outline-none"
+                className="w-full rounded-full border border-[#E6D3B1] bg-white py-2 sm:py-2.5 pl-10 pr-10 text-xs sm:text-sm text-gray-900 placeholder:text-gray-400 shadow-xs focus:border-[#B85035] focus:outline-none"
               />
               {searchQuery && (
                 <button
@@ -285,35 +319,10 @@ export default function App() {
             </div>
           </div>
 
-          {/* Store Intro Hero */}
-          <section className="text-center space-y-2.5 max-w-xl mx-auto">
-            <p className="text-sm sm:text-base text-[#52372C] leading-relaxed">
-              Enxoval • Infantil • Baby • Juvenil. Qualidade e carinho esperando por você.
-            </p>
-
-            <div className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-[#4A251B]">
-              <span
-                className="h-2.5 w-2.5 rounded-full bg-[#16A34A]"
-                aria-hidden="true"
-              />
-              <span>Aberto agora</span>
-            </div>
-
-            <div className="pt-1">
-              <button
-                type="button"
-                onClick={() => setGiftFinderOpen(true)}
-                className="inline-flex items-center justify-center rounded-full bg-[#B85035] px-7 py-3 text-sm font-semibold text-white shadow-sm ring-2 ring-[#F3E5C8] transition-colors hover:bg-[#9E4129] cursor-pointer"
-              >
-                Encontre o presente perfeito
-              </button>
-            </div>
-          </section>
-
           <hr className="border-0 border-t border-[#E6D3B1]" />
 
           {/* Catalog Sections */}
-          <div ref={catalogTopRef} className="space-y-8 pt-1">
+          <div ref={catalogTopRef} className="space-y-6 sm:space-y-8">
             {isFiltered ? (
               <section aria-label="Resultados filtrados" className="space-y-4">
                 <div className="flex items-center justify-between gap-3">
@@ -362,180 +371,167 @@ export default function App() {
               </section>
             ) : activeCategory === 'todos' ? (
               <>
-                {/* Os mais vendidos - Horizontal Scroll Row */}
-                {bestSellers.length > 0 && (
-                  <section aria-labelledby="sec-mais-vendidos" className="space-y-3">
-                    <h2
-                      id="sec-mais-vendidos"
-                      className="text-lg sm:text-xl font-semibold text-gray-900"
+                {/* Os mais vendidos - Compact 1-row preview on mobile (horizontal scroll) and desktop (4 cols) */}
+                {bestSellers.length > 0 && (() => {
+                  const isBestExpanded = Boolean(expandedSections.bestSellers);
+                  const bestPreview = getCategoryPreview(bestSellers, isBestExpanded, 4);
+                  return (
+                    <section aria-labelledby="sec-mais-vendidos" className="space-y-2 sm:space-y-3">
+                      <h2
+                        id="sec-mais-vendidos"
+                        className="text-base sm:text-xl font-semibold text-gray-900"
+                      >
+                        Os mais vendidos
+                      </h2>
+                      <div className="flex gap-3 sm:gap-4 overflow-x-auto pb-2 no-scrollbar lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible">
+                        {bestSellers.map((product, idx) => (
+                          <ProductCard
+                            key={product.id}
+                            product={product}
+                            compactWidth
+                            className={!isBestExpanded && idx >= 4 ? 'lg:hidden' : ''}
+                            onOpenDetails={(prod, color) =>
+                              setSelectedProductState({ product: prod, colorName: color })
+                            }
+                            onQuickAdd={handleQuickAdd}
+                          />
+                        ))}
+                      </div>
+                      {bestPreview.hasMoreDesktop && (
+                        <div className="hidden lg:flex justify-center pt-1">
+                          <button
+                            type="button"
+                            aria-expanded={isBestExpanded}
+                            onClick={() => toggleSectionExpanded('bestSellers')}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[#E6D3B1] bg-[#FAF2E1]/50 px-5 py-1.5 text-xs font-semibold text-[#4A251B] transition-colors hover:border-[#B85035] hover:bg-[#FAF2E1] hover:text-[#B85035] cursor-pointer"
+                          >
+                            <span>
+                              {isBestExpanded
+                                ? 'Ver menos'
+                                : `Ver mais (${bestSellers.length} produtos)`}
+                            </span>
+                            {isBestExpanded ? (
+                              <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                            ) : (
+                              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                            )}
+                          </button>
+                        </div>
+                      )}
+                    </section>
+                  );
+                })()}
+
+                {/* Home Category Preview Sections with Ver mais / Ver menos */}
+                {[
+                  {
+                    key: 'kits',
+                    labelId: 'sec-kits',
+                    title: 'Kits e Bolsas Maternidade',
+                    items: kitsProducts,
+                  },
+                  {
+                    key: 'roupas',
+                    labelId: 'sec-roupas',
+                    title: 'Roupas e Conjuntos',
+                    items: roupasProducts,
+                  },
+                  {
+                    key: 'vestidos',
+                    labelId: 'sec-vestidos',
+                    title: 'Vestidos e Batizado',
+                    items: vestidosProducts,
+                  },
+                  {
+                    key: 'enxoval',
+                    labelId: 'sec-enxoval',
+                    title: 'Enxoval e Banho',
+                    items: enxovalProducts,
+                  },
+                  {
+                    key: 'buba',
+                    labelId: 'sec-buba',
+                    title: 'Buba, Cuidados e Passeio',
+                    items: bubaProducts,
+                  },
+                ].map((section) => {
+                  if (section.items.length === 0) return null;
+                  const isExpanded = Boolean(expandedSections[section.key]);
+                  const preview = getCategoryPreview(section.items, isExpanded, 4);
+
+                  // Determine responsive visibility of the "Ver mais" button when collapsed
+                  const showToggleClass = isExpanded
+                    ? 'flex'
+                    : preview.hasMoreDesktop
+                      ? 'flex'
+                      : section.items.length > 3
+                        ? 'flex lg:hidden'
+                        : preview.hasMoreMobile
+                          ? 'flex sm:hidden'
+                          : 'hidden';
+
+                  return (
+                    <section
+                      key={section.key}
+                      aria-labelledby={section.labelId}
+                      className="space-y-4"
                     >
-                      Os mais vendidos
-                    </h2>
-                    <div className="flex gap-3 sm:gap-4 overflow-x-auto pb-2 no-scrollbar lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible">
-                      {bestSellers.map((product) => (
-                        <ProductCard
-                          key={product.id}
-                          product={product}
-                          compactWidth
-                          onOpenDetails={(prod, color) =>
-                            setSelectedProductState({ product: prod, colorName: color })
-                          }
-                          onQuickAdd={handleQuickAdd}
+                      <div className="text-center">
+                        <h2
+                          id={section.labelId}
+                          className="text-lg sm:text-xl font-bold text-gray-900"
+                        >
+                          {section.title}
+                        </h2>
+                        <span
+                          className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#D27556]"
+                          aria-hidden="true"
                         />
-                      ))}
-                    </div>
-                  </section>
-                )}
+                      </div>
 
-                {/* Kits e Bolsas */}
-                {kitsProducts.length > 0 && (
-                  <section aria-labelledby="sec-kits" className="space-y-4">
-                    <div className="text-center">
-                      <h2
-                        id="sec-kits"
-                        className="text-lg sm:text-xl font-bold text-gray-900"
-                      >
-                        Kits e Bolsas Maternidade
-                      </h2>
-                      <span
-                        className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#D27556]"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
-                      {kitsProducts.map((product) => (
-                        <ProductCard
-                          key={product.id}
-                          product={product}
-                          onOpenDetails={(prod, color) =>
-                            setSelectedProductState({ product: prod, colorName: color })
+                      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+                        {preview.visibleItems.map((product, idx) => {
+                          let responsiveHideClass = '';
+                          if (!isExpanded) {
+                            if (idx === 2) responsiveHideClass = 'hidden sm:flex';
+                            if (idx === 3) responsiveHideClass = 'hidden lg:flex';
                           }
-                          onQuickAdd={handleQuickAdd}
-                        />
-                      ))}
-                    </div>
-                  </section>
-                )}
+                          return (
+                            <ProductCard
+                              key={product.id}
+                              product={product}
+                              className={responsiveHideClass}
+                              onOpenDetails={(prod, color) =>
+                                setSelectedProductState({ product: prod, colorName: color })
+                              }
+                              onQuickAdd={handleQuickAdd}
+                            />
+                          );
+                        })}
+                      </div>
 
-                {/* Roupas */}
-                {roupasProducts.length > 0 && (
-                  <section aria-labelledby="sec-roupas" className="space-y-4">
-                    <div className="text-center">
-                      <h2
-                        id="sec-roupas"
-                        className="text-lg sm:text-xl font-bold text-gray-900"
-                      >
-                        Roupas e Conjuntos
-                      </h2>
-                      <span
-                        className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#D27556]"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
-                      {roupasProducts.map((product) => (
-                        <ProductCard
-                          key={product.id}
-                          product={product}
-                          onOpenDetails={(prod, color) =>
-                            setSelectedProductState({ product: prod, colorName: color })
-                          }
-                          onQuickAdd={handleQuickAdd}
-                        />
-                      ))}
-                    </div>
-                  </section>
-                )}
-
-                {/* Vestidos */}
-                {vestidosProducts.length > 0 && (
-                  <section aria-labelledby="sec-vestidos" className="space-y-4">
-                    <div className="text-center">
-                      <h2
-                        id="sec-vestidos"
-                        className="text-lg sm:text-xl font-bold text-gray-900"
-                      >
-                        Vestidos e Batizado
-                      </h2>
-                      <span
-                        className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#D27556]"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
-                      {vestidosProducts.map((product) => (
-                        <ProductCard
-                          key={product.id}
-                          product={product}
-                          onOpenDetails={(prod, color) =>
-                            setSelectedProductState({ product: prod, colorName: color })
-                          }
-                          onQuickAdd={handleQuickAdd}
-                        />
-                      ))}
-                    </div>
-                  </section>
-                )}
-
-                {/* Enxoval e banho */}
-                {enxovalProducts.length > 0 && (
-                  <section aria-labelledby="sec-enxoval" className="space-y-4">
-                    <div className="text-center">
-                      <h2
-                        id="sec-enxoval"
-                        className="text-lg sm:text-xl font-bold text-gray-900"
-                      >
-                        Enxoval e Banho
-                      </h2>
-                      <span
-                        className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#D27556]"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
-                      {enxovalProducts.map((product) => (
-                        <ProductCard
-                          key={product.id}
-                          product={product}
-                          onOpenDetails={(prod, color) =>
-                            setSelectedProductState({ product: prod, colorName: color })
-                          }
-                          onQuickAdd={handleQuickAdd}
-                        />
-                      ))}
-                    </div>
-                  </section>
-                )}
-
-                {/* Buba e Passeio */}
-                {bubaProducts.length > 0 && (
-                  <section aria-labelledby="sec-buba" className="space-y-4">
-                    <div className="text-center">
-                      <h2
-                        id="sec-buba"
-                        className="text-lg sm:text-xl font-bold text-gray-900"
-                      >
-                        Buba, Cuidados e Passeio
-                      </h2>
-                      <span
-                        className="mx-auto mt-1.5 block h-[3px] w-10 rounded-full bg-[#D27556]"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
-                      {bubaProducts.map((product) => (
-                        <ProductCard
-                          key={product.id}
-                          product={product}
-                          onOpenDetails={(prod, color) =>
-                            setSelectedProductState({ product: prod, colorName: color })
-                          }
-                          onQuickAdd={handleQuickAdd}
-                        />
-                      ))}
-                    </div>
-                  </section>
-                )}
+                      <div className={`${showToggleClass} justify-center pt-1`}>
+                        <button
+                          type="button"
+                          aria-expanded={isExpanded}
+                          onClick={() => toggleSectionExpanded(section.key)}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-[#E6D3B1] bg-[#FAF2E1]/50 px-5 py-2 text-xs sm:text-sm font-semibold text-[#4A251B] transition-colors hover:border-[#B85035] hover:bg-[#FAF2E1] hover:text-[#B85035] cursor-pointer"
+                        >
+                          <span>
+                            {isExpanded
+                              ? `Ver menos de ${section.title}`
+                              : `Ver mais (${section.items.length} produtos)`}
+                          </span>
+                          {isExpanded ? (
+                            <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                          ) : (
+                            <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                          )}
+                        </button>
+                      </div>
+                    </section>
+                  );
+                })}
               </>
             ) : (
               /* Single Selected Category Grid */

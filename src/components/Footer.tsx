@@ -114,16 +114,14 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Payment Badges */}
-        <div className="flex flex-wrap items-center gap-2 pb-6">
-          {PAYMENT_METHODS.map((method) => (
-            <span
-              key={method}
-              className="rounded border border-[#E6D3B1] bg-white px-2.5 py-1 text-xs font-medium text-[#4A251B]"
-            >
-              {method}
-            </span>
-          ))}
+        {/* Payment Method Brand Icons */}
+        <div className="pb-6 space-y-2">
+          <p className="text-xs font-semibold text-[#52372C]">Formas de pagamento</p>
+          <div className="flex flex-wrap items-center gap-2.5" aria-label="Formas de pagamento aceitas">
+            {PAYMENT_METHODS.map((method) => (
+              <PaymentBrandIcon key={method} method={method} />
+            ))}
+          </div>
         </div>
 
         {/* Copyright */}
@@ -133,4 +131,158 @@ export function Footer() {
       </div>
     </footer>
   );
+}
+
+function PaymentBrandIcon({ method }: { method: string }) {
+  switch (method) {
+    case 'Amex':
+      return (
+        <span
+          role="img"
+          aria-label="American Express"
+          title="American Express"
+          className="inline-flex h-8 w-[52px] items-center justify-center rounded-md border border-[#E6D3B1] bg-[#006FCF] shadow-2xs overflow-hidden"
+        >
+          <svg viewBox="0 0 52 32" className="h-full w-full" aria-hidden="true">
+            <rect width="52" height="32" fill="#006FCF" />
+            <path d="M0 24 L52 14 L52 32 L0 32 Z" fill="#0057A8" opacity="0.45" />
+            <text
+              x="26"
+              y="19.5"
+              textAnchor="middle"
+              fill="#FFFFFF"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontWeight="900"
+              fontSize="10.5"
+              letterSpacing="0.5"
+            >
+              AMEX
+            </text>
+          </svg>
+        </span>
+      );
+
+    case 'Elo':
+      return (
+        <span
+          role="img"
+          aria-label="Elo"
+          title="Elo"
+          className="inline-flex h-8 w-[52px] items-center justify-center rounded-md border border-[#E6D3B1] bg-[#141414] shadow-2xs overflow-hidden"
+        >
+          <svg viewBox="0 0 52 32" className="h-full w-full" aria-hidden="true">
+            <rect width="52" height="32" fill="#141414" />
+            {/* Elo colorful 3-segment arc + wordmark */}
+            <circle cx="15" cy="16" r="6.2" fill="none" stroke="#FFCB05" strokeWidth="2.8" strokeDasharray="12 28" strokeDashoffset="0" />
+            <circle cx="15" cy="16" r="6.2" fill="none" stroke="#00A4E0" strokeWidth="2.8" strokeDasharray="12 28" strokeDashoffset="-13" />
+            <circle cx="15" cy="16" r="6.2" fill="none" stroke="#EF4123" strokeWidth="2.8" strokeDasharray="12 28" strokeDashoffset="-26" />
+            <text
+              x="34"
+              y="20"
+              textAnchor="middle"
+              fill="#FFFFFF"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontWeight="800"
+              fontSize="12"
+            >
+              elo
+            </text>
+          </svg>
+        </span>
+      );
+
+    case 'Hipercard':
+      return (
+        <span
+          role="img"
+          aria-label="Hipercard"
+          title="Hipercard"
+          className="inline-flex h-8 w-[52px] items-center justify-center rounded-md border border-[#E6D3B1] bg-[#B3131B] shadow-2xs overflow-hidden"
+        >
+          <svg viewBox="0 0 52 32" className="h-full w-full" aria-hidden="true">
+            <rect width="52" height="32" fill="#B3131B" />
+            <path d="M0 0 H52 V7 C35 12 17 12 0 7 Z" fill="#8C0D14" />
+            <text
+              x="26"
+              y="19.5"
+              textAnchor="middle"
+              fill="#FFFFFF"
+              fontFamily="Georgia, serif"
+              fontStyle="italic"
+              fontWeight="700"
+              fontSize="9.2"
+            >
+              Hipercard
+            </text>
+          </svg>
+        </span>
+      );
+
+    case 'Mastercard':
+      return (
+        <span
+          role="img"
+          aria-label="Mastercard"
+          title="Mastercard"
+          className="inline-flex h-8 w-[52px] items-center justify-center rounded-md border border-[#E6D3B1] bg-white shadow-2xs overflow-hidden"
+        >
+          <svg viewBox="0 0 52 32" className="h-full w-full" aria-hidden="true">
+            <rect width="52" height="32" fill="#FFFFFF" />
+            <circle cx="20.5" cy="15" r="8.2" fill="#EB001B" />
+            <circle cx="31.5" cy="15" r="8.2" fill="#F79E1B" />
+            <path
+              d="M26 8.58 A8.2 8.2 0 0 1 26 21.42 A8.2 8.2 0 0 1 26 8.58 Z"
+              fill="#FF5F00"
+            />
+            <text
+              x="26"
+              y="28.5"
+              textAnchor="middle"
+              fill="#2B1D17"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontWeight="700"
+              fontSize="4.8"
+            >
+              mastercard
+            </text>
+          </svg>
+        </span>
+      );
+
+    case 'Visa':
+      return (
+        <span
+          role="img"
+          aria-label="Visa"
+          title="Visa"
+          className="inline-flex h-8 w-[52px] items-center justify-center rounded-md border border-[#E6D3B1] bg-white shadow-2xs overflow-hidden"
+        >
+          <svg viewBox="0 0 52 32" className="h-full w-full" aria-hidden="true">
+            <rect width="52" height="32" fill="#FFFFFF" />
+            <rect x="0" y="0" width="52" height="4" fill="#1A1F71" />
+            <rect x="0" y="28" width="52" height="4" fill="#F7B600" />
+            <text
+              x="26"
+              y="20.5"
+              textAnchor="middle"
+              fill="#1A1F71"
+              fontFamily="Arial, Helvetica, sans-serif"
+              fontStyle="italic"
+              fontWeight="900"
+              fontSize="13"
+              letterSpacing="0.5"
+            >
+              VISA
+            </text>
+          </svg>
+        </span>
+      );
+
+    default:
+      return (
+        <span className="rounded border border-[#E6D3B1] bg-white px-2.5 py-1 text-xs font-medium text-[#4A251B]">
+          {method}
+        </span>
+      );
+  }
 }
